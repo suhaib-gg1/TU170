@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة TU170 / GT101 التفاعلية - دروس مبسطة واختبارات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+    }
+    html.light body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .en-term {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+      padding: 0.05rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-weight: 600;
+      margin: 0 2px;
+    }
+    html.light .en-term {
+      background: rgba(37, 99, 235, 0.1);
+      color: #1d4ed8;
+    }
+    .en-block {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-500 selection:text-white transition-colors duration-200">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-[#111827]/95 dark:bg-[#111827]/95 light:bg-white/95 backdrop-blur border-b border-slate-800 dark:border-slate-800 light:border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-800/80 text-slate-200 hover:bg-slate-700" aria-label="القائمة">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-en font-bold px-3 py-1.5 rounded-xl text-sm shadow-lg shadow-blue-500/20">
+          TU170 / GT101
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight">منصة الدروس والاختبارات التفاعلية</h1>
+          <p class="text-xs text-slate-400 hidden sm:block">ملخص المحاضرات الـ 6 + المراجعة النهائية + قاموس المصطلحات</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher: Lessons vs Glossary -->
+      <div class="order-3 sm:order-2 w-full sm:w-auto flex items-center bg-slate-900/90 border border-slate-700/80 p-1 rounded-xl">
+        <button id="navLessonsTab" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-1.5">
+          <span>📚</span>
+          <span>الدروس والاختبارات</span>
+        </button>
+        <button id="navGlossaryTab" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
+          <span>📖</span>
+          <span>قاموس المصطلحات</span>
+          <span class="text-[10px] font-en bg-slate-800 text-blue-300 px-1.5 py-0.5 rounded-md">75+</span>
+        </button>
+      </div>
+
+      <div class="order-2 sm:order-3 flex items-center gap-2 sm:gap-3">
+        <!-- Overall Progress Pill -->
+        <div class="hidden xl:flex items-center gap-2 bg-slate-800/70 border border-slate-700/70 px-3 py-1.5 rounded-xl text-xs font-bold">
+          <span class="text-slate-400">تقدمك الكلي:</span>
+          <span id="headerProgressText" class="text-emerald-400">0 / 23 خطوة</span>
+        </div>
+
+        <button id="resetProgressBtn" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/80 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 text-xs font-bold transition" title="إعادة ضبط التقدم">
+          <span>↺ تصفير</span>
+        </button>
+
+        <button id="themeToggleBtn" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" class="hidden sm:inline">فاتح</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Lessons View -->
+  <div id="lessonsWorkspace" class="max-w-7xl w-full mx-auto flex-1 flex relative">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs hidden lg:hidden"></div>
+
+    <!-- Lessons & Micro-Cards Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[69px] right-0 z-40 lg:z-10 h-screen lg:h-[calc(100vh-69px)] w-72 shrink-0 bg-[#111827] border-l border-slate-800 p-4 flex flex-col justify-between overflow-y-auto transform translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <div class="flex items-center justify-between lg:hidden pb-3 mb-3 border-b border-slate-800">
+          <span class="text-sm font-extrabold text-white">فهرس الدروس والجزئيات</span>
+          <button id="closeSidebarBtn" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white" aria-label="إغلاق">✕</button>
+        </div>
+
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">الدروس والجزئيات</span>
+          <span id="sidebarProgressPct" class="text-xs font-en font-bold text-blue-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-4">
+          <div id="sidebarProgressBar" class="h-full bg-gradient-to-l from-emerald-400 to-blue-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <nav id="lessonNavList" class="space-y-2"></nav>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400 space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <span>علامة <strong class="text-amber-400">نقطة اختبار</strong> تعني معلومة متوقعة</span>
+        </div>
+        <p class="text-[11px] text-slate-500">يتم حفظ درجاتك وتقدمك تلقائياً في المتصفح.</p>
+      </div>
+    </aside>
+
+    <!-- Main Single-Card Learning & Checkpoint Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-3xl mx-auto w-full flex flex-col justify-between">
+      <div>
+        <!-- Step & Lesson Progress Bar -->
+        <div class="mb-5 bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span id="lessonMeetingBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                الدرس 1
+              </span>
+              <span id="lessonNameSmall" class="text-xs sm:text-sm font-bold text-slate-300">أثر التقنية وأساسيات الحاسب</span>
+            </div>
+            <span id="stepCounterText" class="text-xs font-extrabold text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-lg">
+              خطوة 1 من 5
+            </span>
+          </div>
+
+          <!-- Segmented Step Indicators -->
+          <div id="stepDotsBar" class="flex items-center gap-1.5 w-full"></div>
+        </div>
+
+        <!-- Single Focused Micro-Card -->
+        <article id="microCardBox" class="bg-gradient-to-b from-[#131b2e] to-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 mb-5 shadow-xl transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-800/90">
+            <h2 id="cardTitle" class="text-lg sm:text-xl font-extrabold text-white leading-snug">عنوان الجزئية</h2>
+            <span id="cardImportantBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+              ★ نقطة اختبار
+            </span>
+          </div>
+          <div id="cardContent" class="text-sm sm:text-base text-slate-200 leading-relaxed space-y-3"></div>
+        </article>
+
+        <!-- Immediate Checkpoint Questions for THIS Micro-Card -->
+        <section id="checkpointBox" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🎯</span>
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-white">اختبر فهمك لهذه الجزئية</h3>
+                <p class="text-[11px] text-slate-400">أجب على السؤالين لتثبيت المعلومة قبل الانتقال للخطوة التالية</p>
+              </div>
+            </div>
+            <span id="cardCheckStatus" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">
+              0 / 2 محلول
+            </span>
+          </div>
+
+          <div id="checkpointQuestionsList" class="space-y-6"></div>
+        </section>
+      </div>
+
+      <!-- Clear Bottom Navigation ("السابق" & "التالي") -->
+      <div class="sticky bottom-3 z-20 mt-6 bg-[#111827]/95 backdrop-blur border border-slate-700/80 rounded-2xl p-3 sm:p-4 shadow-2xl flex items-center justify-between gap-3">
+        <button id="prevStepBtn" class="px-4 sm:px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-extrabold text-slate-200 transition flex items-center gap-1.5">
+          <span>→</span>
+          <span>السابق</span>
+        </button>
+
+        <div class="text-center hidden sm:block">
+          <div id="bottomStepHint" class="text-xs font-bold text-slate-300">خطوة 1 من 5</div>
+          <div id="bottomNextLessonHint" class="text-[11px] text-slate-500">أكمل الجزئية ثم اضغط التالي</div>
+        </div>
+
+        <button id="nextStepBtn" class="px-6 sm:px-8 py-3 rounded-xl bg-gradient-to-l from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-xs sm:text-sm font-extrabold text-white transition shadow-lg shadow-blue-600/25 flex items-center gap-2">
+          <span id="nextStepLabel">التالي</span>
+          <span>←</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dedicated Glossary Workspace (قاموس المصطلحات) -->
+  <section id="glossaryWorkspace" class="hidden max-w-6xl w-full mx-auto flex-1 p-4 sm:p-6 lg:p-8">
+    <!-- Glossary Header & Controls -->
+    <div class="bg-gradient-to-b from-[#131b2e] to-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">قاموس المقرر الشامل</span>
+            <span id="glossaryCountBadge" class="text-xs font-bold text-slate-400">76 مصطلحاً</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">أهم مصطلحات TU170 / GT101 للاختبار</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">ابحث بالإنجليزية أو العربية، أو فعّل <strong class="text-amber-400">وضع الحفظ</strong> لإخفاء المعاني واختبار نفسك.</p>
+        </div>
+
+        <!-- Flashcard Recall Mode Toggle -->
+        <button id="toggleMemoryModeBtn" class="self-start md:self-center px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-extrabold text-amber-300 transition flex items-center gap-2 shadow">
+          <span id="memoryModeIcon">👁️</span>
+          <span id="memoryModeText">وضع الحفظ: إظهار الكل</span>
+        </button>
+      </div>
+
+      <!-- Live Search Input -->
+      <div class="relative mb-4">
+        <span class="absolute inset-y-0 right-3.5 flex items-center text-slate-400 pointer-events-none">🔍</span>
+        <input id="glossarySearchInput" type="text" placeholder="ابحث عن مصطلح بالإنجليزي أو العربي (مثال: RAM, Phishing, التتبع, انحياز)..." class="w-full bg-slate-950/80 border border-slate-700/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-xl py-3 pr-10 pl-10 text-sm text-white placeholder-slate-500 outline-none transition" />
+        <button id="clearGlossarySearchBtn" class="hidden absolute inset-y-0 left-3 flex items-center text-slate-400 hover:text-white text-xs font-bold px-2">✕ مسح</button>
+      </div>
+
+      <!-- Meeting Category Filter Pills -->
+      <div id="glossaryFilterPills" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+    </div>
+
+    <!-- Glossary Terms Grid -->
+    <div id="glossaryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <!-- Empty Search State -->
+    <div id="glossaryEmptyState" class="hidden text-center py-14 bg-[#111827] border border-slate-800 rounded-2xl">
+      <div class="text-3xl mb-2">🔎</div>
+      <p class="text-base font-bold text-slate-200">لم يتم العثور على مصطلح مطابق لبحثك</p>
+      <p class="text-xs text-slate-400 mt-1">جرّب البحث بكلمة أخرى أو اختر «جميع المحاضرات»</p>
+    </div>
+  </section>
+
+  <!-- Completion Modal when finishing all 31 micro-cards -->
+  <div id="allDoneModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#111827] border border-slate-700 rounded-2xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl">
+      <div class="text-4xl mb-3">🎓</div>
+      <h3 class="text-xl font-extrabold text-white mb-2">مبارك! أنهيت جميع جزئيات المقرر</h3>
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">لقد مررت على كامل ملخص TU170 / GT101 خطوة بخطوة مع حل جميع تمارين التحقق. بالتوفيق في اختبارك!</p>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button id="closeModalBtn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold text-white transition">
+          العودة للمراجعة
+        </button>
+        <button id="restartFromZeroBtn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200 transition">
+          إعادة المنهج من البداية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BITE-SIZED CURRICULUM DATA: 7 LESSONS -> 31 FOCUSED MICRO-CARDS
+    // Each micro-card holds ONE small concept + 2 immediate checkpoint questions
+    // =========================================================================
+    const CURRICULUM = [
+      // ==================== LESSON 1 ====================
+      {
+        lessonId: 1,
+        badge: "الدرس 1 • Meeting 1",
+        lessonTitle: "أثر التقنية وأساسيات الحاسب",
+        cards: [
+          {
+            id: "1-1",
+            title: "1. أهمية الإلمام بالحاسب (Computer Literacy)",
+            important: true,
+            html: `
+              <p>إلمامك بالحاسب (<span class="en-term">Computer Literacy</span>) يعني قدرتك على استخدام التقنية بوعي وأمان. ويفيدك في:</p>
+              <ul class="list-disc list-inside space-y-1.5 text-slate-300 text-sm">
+                <li>تجنب الفيروسات (<span class="en-term">Viruses</span>) والمخترقين (<span class="en-term">Hackers</span>) وسرقة الهوية (<span class="en-term">Identity theft</span>).</li>
+                <li>التمييز بين الإزعاجات الإلكترونية مثل <span class="en-term">Spam</span> و<span class="en-term">Adware</span> و<span class="en-term">Spyware</span>.</li>
+                <li>استخدام الويب بذكاء للوصول لمعلومات موثوقة، وصيانة جهازك بنفسك لتوفير المال.</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "Computer literacy helps users avoid online annoyances such as Spam, Adware, and Spyware.",
+                options: ["True", "False"],
+                correct: 0,
+                exp: "صحيح (True): الإلمام بالحاسب يساعدك على اكتشاف الإزعاجات والبرمجيات الخبيثة وحماية خصوصيتك."
+              },
+              {
+                q: "Which of the following is a benefit of being computer literate?",
+                options: [
+                  "Protecting your privacy from identity theft",
+                  "Increasing electricity bills",
+                  "Disabling all security updates",
+                  "Sharing passwords publicly"
+                ],
+                correct: 0,
+                exp: "من أهم فوائد الإلمام بالحاسب حماية خصوصيتك من سرقة الهوية (Identity theft) والمخترقين."
+              }
+            ]
+          },
+          {
+            id: "1-2",
+            title: "2. الذكاء الاصطناعي ومجالاته (Artificial Intelligence)",
+            important: true,
+            html: `
+              <p><span class="en-term">AI</span> هي أنظمة حاسب تؤدي مهام مرتبطة بالذكاء البشري (التعلم، التفكير المنطقي، وحل المشكلات). من أبرز تطبيقاته:</p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800"><strong class="text-blue-400">النقل (<span class="en-term">Transportation</span>):</strong> القيادة الآلية (<span class="en-term">Autopilot</span>) والسيارات ذاتية القيادة.</div>
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800"><strong class="text-blue-400">التعليم (<span class="en-term">Education</span>):</strong> مدرّس لغة افتراضي يصحح القواعد، وكاشف الانتحال.</div>
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800"><strong class="text-blue-400">الروبوتات (<span class="en-term">Robots</span>):</strong> المهام الخطرة أو المتكررة (<span class="en-term">Repetitive tasks</span>) في المصانع.</div>
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800"><strong class="text-blue-400">الطب (<span class="en-term">Medicine</span>):</strong> التشخيص وتصميم الأطراف الصناعية بـ <span class="en-term">3D printing</span>.</div>
+              </div>
+            `,
+            questions: [
+              {
+                q: "In industry, what type of tasks do robots primarily perform?",
+                options: ["Creative writing", "Repetitive and dangerous tasks", "Customer complaints", "Cooking meals"],
+                correct: 1,
+                exp: "تُستخدم الروبوتات في المصانع لأداء المهام المتكررة (Repetitive tasks) أو الخطرة بدقة عالية."
+              },
+              {
+                q: "How do AI virtual language instructors assist students in education?",
+                options: [
+                  "They replace school buildings",
+                  "They correct grammar and suggest new words",
+                  "They repair computer hardware",
+                  "They print ID cards"
+                ],
+                correct: 1,
+                exp: "مدرّسو اللغة الافتراضيون بالذكاء الاصطناعي يساعدون الطلاب عبر تصحيح القواعد اللغوية واقتراح مفردات جديدة."
+              }
+            ]
+          },
+          {
+            id: "1-3",
+            title: "3. الأخلاقيات، القوانين، والانتحال العلمي (Ethics & Plagiarism)",
+            important: true,
+            html: `
+              <ul class="space-y-2 text-sm text-slate-300">
+                <li><strong>الأخلاقيات (<span class="en-term">Ethics</span>):</strong> مبادئ <strong>غير مكتوبة</strong> تتشكل من الأسرة والدين، ومخالفتها مثل الغش تُعد <span class="en-term">Unethical behavior</span>.</li>
+                <li><strong>القوانين (<span class="en-term">Laws</span>):</strong> معايير <strong>مكتوبة ورسمية</strong> تنطبق على الجميع.</li>
+                <li><strong>الانتحال (<span class="en-term">Plagiarism</span>):</strong> نسخ نص أو فكرة دون ذكر المصدر (حتى لو أعدت صياغته <span class="en-term">Paraphrasing</span>)، ويُكشف بأداة <span class="en-term">Turnitin</span>.</li>
+                <li><strong>الملكية الفكرية (<span class="en-term">Intellectual Property</span>):</strong> تُحمى بحقوق النشر وبراءات الاختراع، والوسائط الرقمية جعلت تطبيقها <strong>أصعب</strong>.</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "Formal written standards designed to apply to everyone are known as:",
+                options: ["Ethics", "Laws", "Morals", "Culture"],
+                correct: 1,
+                exp: "القوانين (Laws) هي المعايير المكتوبة والرسمية الملزمة للجميع، أما الأخلاقيات (Ethics) فهي غير مكتوبة."
+              },
+              {
+                q: "True or False: The increased use of electronic media has made enforcing copyright laws easier.",
+                options: ["True", "False"],
+                correct: 1,
+                exp: "خطأ (False): انتشار الوسائط الإلكترونية سهّل النسخ والمشاركة، مما جعل تطبيق قوانين حقوق النشر أصعب (Harder)."
+              }
+            ]
+          },
+          {
+            id: "1-4",
+            title: "4. وظائف الحاسب الأربع والنظام الثنائي (Binary)",
+            important: true,
+            html: `
+              <p class="text-sm"><strong>الوظائف الأربع للحاسب:</strong> الإدخال (<span class="en-term">Input</span>) ← المعالجة (<span class="en-term">Process</span>) ← الإخراج (<span class="en-term">Output</span>) ← التخزين (<span class="en-term">Storage</span>).</p>
+              <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><strong class="text-amber-400">Data (بيانات):</strong> حقائق خام غير معالجة.</div>
+                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><strong class="text-emerald-400">Information (معلومات):</strong> بيانات منظمة ومعالجة لها معنى.</div>
+              </div>
+              <p class="text-xs sm:text-sm bg-blue-950/30 border border-blue-800/40 p-3 rounded-xl">
+                <strong>النظام الثنائي (<span class="en-term">Binary</span>):</strong> يستخدم رقمين فقط (<span class="en-term">0</span> و <span class="en-term">1</span>). كل خانة = <span class="en-term">1 Bit</span>، وكل <span class="en-term">8 bits = 1 Byte</span> (تمثل حرفاً واحداً).<br/>
+                الوحدات: <span class="en-term">1 KB = 1024 Bytes</span> | <span class="en-term">1 MB = 1024 KB</span> | <span class="en-term">1 GB = 1024 MB</span> | <span class="en-term">1 TB = 1024 GB</span>.
+              </p>
+            `,
+            questions: [
+              {
+                q: "In binary language, each character is represented by one bit.",
+                options: ["True", "False"],
+                correct: 1,
+                exp: "خطأ (False): كل حرف يحتاج إلى مجموعة من البتات تُسمى بايت (8 bits = 1 Byte) وليس بتاً واحداً."
+              },
+              {
+                q: "One Terabyte (TB) is equal to:",
+                options: ["1024 MB", "1024 KB", "1024 GB", "1024 Bytes"],
+                correct: 2,
+                exp: "1 تيرابايت (TB) يساوي 1024 جيجابايت (GB)."
+              }
+            ]
+          },
+          {
+            id: "1-5",
+            title: "5. أنواع الحواسيب (Laptops, Supercomputers, Embedded)",
+            important: true,
+            html: `
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                <li><strong>أنواع اللابتوب:</strong> <span class="en-term">Laptop</span> أول حاسب محمول. <span class="en-term">2-in-1 PC</span> يتحول لتابلت. <span class="en-term">Ultrabook</span> نحيف وخفيف بدون <span class="en-term">Optical drive</span>. <span class="en-term">Chromebook</span> يعمل بـ <span class="en-term">Chrome OS</span> ومتصل دائماً بالإنترنت.</li>
+                <li><strong><span class="en-term">Supercomputer</span>:</strong> الأسرع على الإطلاق، ينفذ حسابات معقدة لبرامج قليلة بأقصى سرعة (مثل التنبؤ بالطقس وجهاز <span class="en-term">IBM Summit</span>).</li>
+                <li><strong><span class="en-term">Mainframe</span>:</strong> كبير وغالي يخدم مستخدمين كثيرين وبرامج كثيرة بنفس الوقت (مثل شركات التأمين).</li>
+                <li><strong><span class="en-term">Embedded computer</span>:</strong> شريحة حاسب مدمجة داخل جهاز آخر (غسالة، سيارة، درون) ولها برمجتها الخاصة.</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "Which type of computer is used in weather forecasting models and includes the IBM Summit?",
+                options: ["Mainframe", "Supercomputer", "Embedded computer", "Workstation"],
+                correct: 1,
+                exp: "الحواسيب الفائقة (Supercomputers) مثل IBM Summit تُستخدم في النماذج المعقدة كالتنبؤ بالطقس."
+              },
+              {
+                q: "Which of the following is NOT a feature of a Chromebook?",
+                options: [
+                  "Uses Google Chrome OS",
+                  "Stores documents in the cloud",
+                  "Can convert into a tablet-like device",
+                  "Designed to always be connected to the Internet"
+                ],
+                correct: 2,
+                exp: "التحول إلى جهاز لوحي (Convert into a tablet) هي ميزة أجهزة 2-in-1 PC وليست ميزة في Chromebook."
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== LESSON 2 ====================
+      {
+        lessonId: 2,
+        badge: "الدرس 2 • Meeting 2",
+        lessonTitle: "أجزاء الحاسب الداخلية والإنترنت والويب",
+        cards: [
+          {
+            id: "2-1",
+            title: "1. وحدات الإدخال ومستشعرات الهواتف (Sensors)",
+            important: true,
+            html: `
+              <p class="text-sm">تضم الهواتف الذكية مستشعرات (<span class="en-term">Sensors</span>) ذكية تؤدي وظائف محددة:</p>
+              <div class="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">Magnetometer</span>: للبوصلة وكشف المعادن.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">Proximity sensor</span>: يطفئ الشاشة عند تقريب الهاتف للأذن.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">Pedometer</span>: يعدّ خطوات المشي.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">Thermometer</span>: يقيس حرارة الجهاز.</div>
+              </div>
+              <p class="text-xs text-slate-400">* تذكر: <span class="en-term">Stylus</span> قلم للرسم على الشاشة، و<span class="en-term">Microphone</span> وحدة إدخال صوت.</p>
+            `,
+            questions: [
+              {
+                q: "Which sensor in a phone is used by compass apps?",
+                options: ["Pedometer", "Thermometer", "Magnetometer", "Proximity sensor"],
+                correct: 2,
+                exp: "مستشعر المغناطيسية (Magnetometer) يحدد الاتجاهات وتستخدمه تطبيقات البوصلة."
+              },
+              {
+                q: "Which sensor records the number of steps taken while carrying the phone?",
+                options: ["Pedometer sensor", "Proximity sensor", "Fingerprint sensor", "Thermometer sensor"],
+                correct: 0,
+                exp: "مستشعر عداد الخطوات (Pedometer sensor) يحسب عدد الخطوات أثناء الحركة."
+              }
+            ]
+          },
+          {
+            id: "2-2",
+            title: "2. وحدات الإخراج والطابعات (Output & Printers)",
+            important: false,
+            html: `
+              <ul class="space-y-2 text-sm text-slate-300">
+                <li><strong><span class="en-term">Soft copy</span> vs <span class="en-term">Hard copy</span>:</strong> المعروض على الشاشة (<span class="en-term">Soft copy</span>) لا يُلمس، والورقة المطبوعة (<span class="en-term">Hard copy</span>) تُلمس.</li>
+                <li><strong>الطابعات:</strong> الأساسية <span class="en-term">Inkjet</span> و<span class="en-term">Laser</span>. وهناك <span class="en-term">Large format printer</span> للبوسترات والبنرات الكبيرة، و<span class="en-term">3D printer</span> للمجسمات (وتستخدمها المستشفيات لصنع أطراف صناعية رخيصة وأنيقة).</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "Which printer generates oversize images such as posters and banners?",
+                options: ["3D printer", "Large format printer", "All-in-one printer", "Inkjet printer"],
+                correct: 1,
+                exp: "طابعة التنسيق الكبير (Large format printer) مخصصة لطباعة الملصقات واللوحات الإعلانية الكبيرة."
+              },
+              {
+                q: "Hospitals use 3D printing primarily for:",
+                options: [
+                  "Printing patient ID cards",
+                  "Developing inexpensive and stylish prosthetic devices",
+                  "Replacing X-ray machines",
+                  "Printing waiting room posters"
+                ],
+                correct: 1,
+                exp: "تستخدم المستشفيات الطباعة ثلاثية الأبعاد (3D printing) لتصنيع أطراف صناعية منخفضة التكلفة ومناسبة للمرضى."
+              }
+            ]
+          },
+          {
+            id: "2-3",
+            title: "3. اللوحة الأم وذاكرة RAM مقابل ROM (سؤال مؤكد)",
+            important: true,
+            html: `
+              <p class="text-sm"><strong><span class="en-term">Motherboard</span>:</strong> اللوحة الرئيسية داخل <span class="en-term">System unit</span> وتحتوي على المعالج <span class="en-term">CPU</span> والذاكرة.</p>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="bg-rose-950/25 border border-rose-800/40 p-3 rounded-xl">
+                  <strong class="text-rose-400 block mb-1">RAM (مؤقتة / Volatile)</strong>
+                  تنمسح عند إطفاء الجهاز. أي برنامج لازم يتحمل فيها ليشتغل.
+                </div>
+                <div class="bg-emerald-950/25 border border-emerald-800/40 p-3 rounded-xl">
+                  <strong class="text-emerald-400 block mb-1">ROM (دائمة / Nonvolatile)</strong>
+                  لا تنمسح بانقطاع الكهرباء. فيها تعليمات بدء التشغيل (<span class="en-term">Startup</span>) وهي للقراءة فقط.
+                </div>
+              </div>
+              <p class="text-xs text-slate-400">* أقراص <span class="en-term">SSD</span> لا تحتوي أجزاء متحركة وتعمل بدون صوت، والقرص الداخلي <span class="en-term">Internal HDD</span> أسرع من الخارجي.</p>
+            `,
+            questions: [
+              {
+                q: "RAM is best described as volatile memory.",
+                options: ["True", "False"],
+                correct: 0,
+                exp: "صحيح (True): ذاكرة RAM متطايرة (Volatile) أي تفقد بياناتها بمجرد انقطاع التيار الكهربائي."
+              },
+              {
+                q: "A program must be loaded into _______ before it can run.",
+                options: ["ROM", "RAM", "CD-ROM", "Printer"],
+                correct: 1,
+                exp: "يجب تحميل أي برنامج في ذاكرة الوصول العشوائي (RAM) ليتمكن المعالج من تشغيله."
+              }
+            ]
+          },
+          {
+            id: "2-4",
+            title: "4. الإنترنت والويب وعناوين المواقع (URLs)",
+            important: true,
+            html: `
+              <ul class="space-y-1.5 text-sm text-slate-300">
+                <li><strong>الإنترنت (<span class="en-term">1969 ARPANET</span>) vs الويب (<span class="en-term">1991 WWW</span>):</strong> الإنترنت هو الشبكة الفيزيائية، والويب جزء (<span class="en-term">Subset</span>) منه.</li>
+                <li><strong>تحليل <span class="en-term">https://www.arabou.edu</span>:</strong>
+                  <br/>• <span class="en-term">https</span> = البروتوكول (وحرف <span class="en-term">s</span> يعني آمن <span class="en-term">Secure</span>).
+                  <br/>• <span class="en-term">.edu</span> = نطاق المستوى الأعلى (<span class="en-term">TLD</span>) للجامعات، <span class="en-term">.com</span> للتجاري، <span class="en-term">.mil</span> للعسكري، <span class="en-term">.net</span> للشبكات، <span class="en-term">.org</span> للمنظمات.
+                </li>
+                <li><strong>محرك البحث:</strong> يتكون من <span class="en-term">Spider</span> (يجمع البيانات)، <span class="en-term">Indexer</span> (ينظمها)، و<span class="en-term">Search software</span>.</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "In the URL 'https://www.arabou.edu', which part represents the protocol?",
+                options: ["www.arabou.edu", "edu", "https", "arabou"],
+                correct: 2,
+                exp: "الجزء https يمثل البروتوكول (Protocol)، ويشير حرف s إلى أن الاتصال آمن ومشفر."
+              },
+              {
+                q: "The spider program is part of a search engine that:",
+                options: [
+                  "Constantly collects data on the web",
+                  "Deletes old websites",
+                  "Protects against viruses",
+                  "Sends spam emails"
+                ],
+                correct: 0,
+                exp: "برنامج العنكبوت (Spider) يزحف باستمرار عبر صفحات الويب لجمع البيانات وفهرستها."
+              }
+            ]
+          },
+          {
+            id: "2-5",
+            title: "5. معايير تقييم المواقع الأربعة والتجارة الإلكترونية",
+            important: true,
+            html: `
+              <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm mb-2">
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-blue-400">Authority:</strong> خبرة الكاتب ورسمية الموقع.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-blue-400">Accuracy:</strong> صحة المعلومة ومراجعتها.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-blue-400">Objectivity:</strong> الحيادية وعدم التحيز.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-blue-400">Currency:</strong> حداثة المعلومة وتاريخ آخر تحديث.</div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300"><strong>التسوق الآمن:</strong> استخدم <span class="en-term">Credit card</span> أو <span class="en-term">PayPal</span> (طرف ثالث موثوق) وليس <span class="en-term">Debit card</span>.</p>
+            `,
+            questions: [
+              {
+                q: "When evaluating a website's content, the presence of a date showing the last update relates to:",
+                options: ["Accuracy", "Authority", "Currency", "Objectivity"],
+                correct: 2,
+                exp: "وجود تاريخ يوضح آخر تحديث للموقع يرتبط بمعيار الحداثة (Currency)."
+              },
+              {
+                q: "To protect transactions in online shopping, it is NOT good to use a third-party payer (like PayPal).",
+                options: ["True", "False"],
+                correct: 1,
+                exp: "خطأ (False): استخدام وسيط دفع موثوق مثل PayPal يُعد من أفضل طرق حماية معاملاتك المالية عبر الإنترنت."
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== LESSON 3 ====================
+      {
+        lessonId: 3,
+        badge: "الدرس 3 • Meeting 3",
+        lessonTitle: "التفكير الناقد والاستعداد للاختبار",
+        cards: [
+          {
+            id: "3-1",
+            title: "1. التفكير الناقد ونموذج R.E.D ولغة C.A.R.L",
+            important: true,
+            html: `
+              <p class="text-sm"><strong>التفكير الناقد (<span class="en-term">Critical Thinking</span>):</strong> تقييم الحقائق بموضوعية قبل اتخاذ القرار، وتجنب <strong>الانحياز التأكيدي (<span class="en-term">Confirmation bias</span>)</strong> (البحث فقط عما يؤيد رأيك).</p>
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-xs sm:text-sm space-y-1">
+                <strong class="text-amber-400 block">خطوات نموذج R.E.D:</strong>
+                <p>1. <span class="en-term">Stop and Think</span> ← 2. <span class="en-term">Recognize Assumptions</span> (فصل الحقيقة عن الافتراض) ← 3. <span class="en-term">Evaluate Information</span> ← 4. <span class="en-term">Draw Conclusions</span> ← 5. <span class="en-term">Plan of Action</span>.</p>
+              </div>
+              <p class="text-xs text-slate-400">لغة التفكير الناقد <span class="en-term">C.A.R.L</span>: Clarity (الوضوح)، Accuracy (الدقة)، Relevance (الصلة)، Logic (المنطق).</p>
+            `,
+            questions: [
+              {
+                q: "In the R.E.D. Model, what does 'D' stand for?",
+                options: ["Deliver assumptions", "Determine facts", "Draw Conclusions", "Delete data"],
+                correct: 2,
+                exp: "حرف D في نموذج R.E.D يرمز إلى استخلاص النتائج (Draw Conclusions) بناءً على الحقائق."
+              },
+              {
+                q: "What is confirmation bias?",
+                options: [
+                  "The habit to seek out and favor information that supports our beliefs",
+                  "A method for organizing study time",
+                  "A type of computer memory error",
+                  "Evaluating all facts objectively"
+                ],
+                correct: 0,
+                exp: "الانحياز التأكيدي (Confirmation bias) هو ميل الشخص لتفضيل المعلومات التي توافق قناعاته المسبقة فقط."
+              }
+            ]
+          },
+          {
+            id: "3-2",
+            title: "2. تصنيف بلوم (Bloom's Taxonomy)",
+            important: true,
+            html: `
+              <p class="text-sm">ينقسم تصنيف بلوم إلى <strong>6 مستويات</strong>:</p>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                  <strong class="text-slate-300 block mb-1">المهارات الدنيا (Lower Order):</strong>
+                  • <span class="en-term">Remembering</span>: استرجاع وتذكر النقاط.<br/>
+                  • <span class="en-term">Understanding</span>: الشرح بأسلوبك الخاص.
+                </div>
+                <div class="bg-blue-950/30 p-3 rounded-xl border border-blue-800/40">
+                  <strong class="text-blue-400 block mb-1">المهارات العليا (Higher Order):</strong>
+                  • <span class="en-term">Applying</span>: التطبيق العملي.<br/>
+                  • <span class="en-term">Analyzing</span>: التحليل لأجزاء.<br/>
+                  • <span class="en-term">Evaluating</span>: النقد والحكم.<br/>
+                  • <span class="en-term">Creating</span>: الابتكار والإنتاج.
+                </div>
+              </div>
+            `,
+            questions: [
+              {
+                q: "When you recall the key points of a topic, this relates to which level of Bloom's Taxonomy?",
+                options: ["Evaluating", "Remembering", "Creating", "Analyzing"],
+                correct: 1,
+                exp: "استرجاع وتذكر النقاط الأساسية يرتبط بمستوى التذكر (Remembering)."
+              },
+              {
+                q: "When you are able to make practical application of information, this relates to the 'Applying' level.",
+                options: ["True", "False"],
+                correct: 0,
+                exp: "صحيح (True): التطبيق العملي للمعلومات في مواقف جديدة يمثل مستوى التطبيق (Applying)."
+              }
+            ]
+          },
+          {
+            id: "3-3",
+            title: "3. حل المشكلات والتكيف مع المواقف الجديدة",
+            important: true,
+            html: `
+              <p class="text-sm"><strong>خطوات حل المشكلات (5):</strong> <span class="en-term">Reflecting</span> ← <span class="en-term">Brainstorming</span> (بدون نقد للأفكار) ← <span class="en-term">Choosing</span> ← <span class="en-term">Implementing</span> ← <span class="en-term">Evaluating</span>.</p>
+              <p class="text-sm"><strong>خيارات التكيف مع المواقف الجديدة (4):</strong> الانسحاب (<span class="en-term">Quitting</span>)، البقاء بلا تغيير، تعديل المهارات بشكل بسيط لتمشية الحال (<span class="en-term">Get by</span>)، أو تطوير مهاراتك بالكامل لتناسب الوضع الجديد.</p>
+            `,
+            questions: [
+              {
+                q: "Leaving a job because it introduces new technology that you're unfamiliar with is an example of:",
+                options: [
+                  "Quitting from the situation",
+                  "Modifying skills to get by",
+                  "Adapting old skills to fit new demands",
+                  "Brainstorming"
+                ],
+                correct: 0,
+                exp: "ترك الوظيفة أو حذف المادة عند مواجهة تحدٍ تقني جديد يُعد مثالاً على الانسحاب من الموقف (Quitting)."
+              },
+              {
+                q: "If a solution to a problem doesn't work as expected, you should analyze what went wrong and try again.",
+                options: ["True", "False"],
+                correct: 0,
+                exp: "صحيح (True): التقييم المستمر وإعادة المحاولة بعد تحليل الخطأ جزء أساسي من حل المشكلات."
+              }
+            ]
+          },
+          {
+            id: "3-4",
+            title: "4. قلق الاختبار (Test Anxiety) والنزاهة الأكاديمية",
+            important: true,
+            html: `
+              <ul class="space-y-1.5 text-sm text-slate-300">
+                <li><strong>أسباب قلق الاختبار (3):</strong> الخوف من العواقب، الشعور بعدم الكفاءة (<span class="en-term">Inadequacy</span> وعلاجه تشجيع نفسك كصديق)، وضعف الاستعداد.</li>
+                <li><strong>النزاهة الأكاديمية (<span class="en-term">Academic Integrity</span>):</strong> عملك بدون مساعدة غير مسموحة. استخدام <span class="en-term">Cheat sheets</span> أو الجوال يُعد غشاً.</li>
+                <li><strong>بعد الاختبار:</strong> قم بـ <span class="en-term">Post-exam review</span> فوراً لتتعلم من أخطائك.</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "How does starting to study early impact test anxiety?",
+                options: [
+                  "It lowers anxiety and builds confidence",
+                  "It increases anxiety",
+                  "It has no effect",
+                  "It decreases performance"
+                ],
+                correct: 0,
+                exp: "البدء في المذاكرة مبكراً يقلل من قلق الاختبار ويبني الثقة بالنفس."
+              },
+              {
+                q: "What should you do if you feel inadequate before an exam?",
+                options: [
+                  "Encourage yourself like you would encourage a friend",
+                  "Blame others for your anxiety",
+                  "Study only one night before",
+                  "Ignore your preparation"
+                ],
+                correct: 0,
+                exp: "يُنصح بالتحدث مع نفسك بإيجابية وتشجيعها تماماً كما تشجع صديقاً مقرباً لك."
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== LESSON 4 ====================
+      {
+        lessonId: 4,
+        badge: "الدرس 4 • Meeting 4",
+        lessonTitle: "برامج التطبيقات وأنظمة التشغيل",
+        cards: [
+          {
+            id: "4-1",
+            title: "1. البرمجيات التجارية ومفتوحة المصدر وحزم الإنتاجية",
+            important: true,
+            html: `
+              <p class="text-sm"><strong>التجارية (<span class="en-term">Commercial</span>):</strong> مثل <span class="en-term">Microsoft 365</span> و<span class="en-term">Windows</span>. <strong>مفتوحة المصدر (<span class="en-term">Open source</span>):</strong> مثل <span class="en-term">Linux</span> و<span class="en-term">LibreOffice</span>.</p>
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-xs sm:text-sm space-y-1">
+                <p>• معالجة نصوص: <span class="en-term">Word</span> / <span class="en-term">Writer</span> / <span class="en-term">Docs</span></p>
+                <p>• جداول حسابية: <span class="en-term">Excel</span> / <span class="en-term">Calc</span> / <span class="en-term">Sheets</span></p>
+                <p>• عروض تقديمية: <span class="en-term">PowerPoint</span> / <span class="en-term">Impress</span> / <span class="en-term">Slides</span></p>
+                <p>• قواعد بيانات: <span class="en-term">Access</span> / <span class="en-term">Base</span> (مهم!)</p>
+              </div>
+            `,
+            questions: [
+              {
+                q: "The database productivity software in LibreOffice is called:",
+                options: ["Impress", "Base", "Calc", "Access"],
+                correct: 1,
+                exp: "برنامج قواعد البيانات في حزمة LibreOffice اسمه Base، أما Impress فهو للعروض التقديمية."
+              },
+              {
+                q: "Microsoft 365 is an example of commercial application software.",
+                options: ["True", "False"],
+                correct: 0,
+                exp: "صحيح (True): حزمة Microsoft 365 هي برمجيات تطبيقية تجارية (Commercial)."
+              }
+            ]
+          },
+          {
+            id: "4-2",
+            title: "2. نظام التشغيل (OS) وواجهات المستخدم (UI)",
+            important: true,
+            html: `
+              <ul class="space-y-2 text-sm text-slate-300">
+                <li><strong>نظام التشغيل (<span class="en-term">OS</span>):</strong> الحاسب لا يعمل بدونه، ويشبه <strong>قائد الأوركسترا</strong> لأنه يدير الهاردوير والمهام والذاكرة.</li>
+                <li><strong><span class="en-term">RTOS</span> (Real-Time OS):</strong> يُسمى <span class="en-term">Embedded OS</span> ويحتاج <strong>أقل تدخل من المستخدم</strong> (<span class="en-term">Minimal user interaction</span>) ويوجد في السيارات والأجهزة الطبية وأجهزة الدفع POS.</li>
+                <li><strong>واجهات المستخدم (3):</strong> <span class="en-term">GUI</span> (رسومية بالماوس)، <span class="en-term">Menu-driven</span> (قوائم)، و<span class="en-term">Command-driven</span> (أوامر نصية).</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "The software that a computer can NOT operate without is the:",
+                options: ["Word processor", "Operating system", "Utility program", "Web browser"],
+                correct: 1,
+                exp: "نظام التشغيل (Operating System) هو البرمجية الأساسية التي لا يمكن للحاسوب العمل بدونها."
+              },
+              {
+                q: "RTOS (Real-Time Operating System) requires:",
+                options: [
+                  "Maximal user interaction",
+                  "Frequent user interaction",
+                  "Minimal user interaction",
+                  "Constant typing"
+                ],
+                correct: 2,
+                exp: "أنظمة الوقت الفعلي (RTOS) تعمل تلقائياً بتوقيت دقيق وتتطلب حداً أدنى من تدخل المستخدم (Minimal)."
+              }
+            ]
+          },
+          {
+            id: "4-3",
+            title: "3. امتدادات الملفات والبرامج الخدمية (Utilities)",
+            important: true,
+            html: `
+              <p class="text-sm"><strong>الامتدادات:</strong> <span class="en-term">.docx</span> (Word)، <span class="en-term">.xlsx</span> (Excel)، <span class="en-term">.pptx</span> (PowerPoint)، <span class="en-term">.rtf</span> (نص منسق)، <span class="en-term">.jpg</span> (صورة)، <span class="en-term">.zip</span> (مضغوط).</p>
+              <p class="text-sm"><strong>البرامج الخدمية (<span class="en-term">Utilities</span>):</strong> <span class="en-term">Disk Cleanup</span> (يحذف الملفات غير الضرورية)، <span class="en-term">Task Manager</span> (يغلق البرامج المعلقة)، <span class="en-term">Disk Defragmenter</span> (يرتب البيانات المبعثرة).</p>
+            `,
+            questions: [
+              {
+                q: "A file with the name 'hello.xlsx' represents a presentation file.",
+                options: ["True", "False"],
+                correct: 1,
+                exp: "خطأ (False): الامتداد .xlsx يمثل ملف جداول حسابية (Excel) وليس عرضاً تقديمياً (.pptx)."
+              },
+              {
+                q: "A Windows utility program that removes unnecessary files from a hard drive is:",
+                options: ["Task Manager", "Disk Cleanup", "Disk Defragmenter", "Paint"],
+                correct: 1,
+                exp: "أداة Disk Cleanup مسؤولة عن تنظيف القرص الصلب وحذف الملفات المؤقتة وغير الضرورية."
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== LESSON 5 ====================
+      {
+        lessonId: 5,
+        badge: "الدرس 5 • Meeting 5",
+        lessonTitle: "الشبكات والأمن السيبراني",
+        cards: [
+          {
+            id: "5-1",
+            title: "1. أنواع الشبكات حسب المسافة والإدارة",
+            important: true,
+            html: `
+              <ul class="space-y-1.5 text-sm text-slate-300">
+                <li><strong>حسب المسافة:</strong> <span class="en-term">PAN</span> (شخصية)، <span class="en-term">HAN</span> (منزلية)، <span class="en-term">LAN</span> (محلية)، <span class="en-term">MAN</span> (مدينة كاملة)، <span class="en-term">WAN</span> (واسعة بين الدول).</li>
+                <li><strong>حسب الإدارة:</strong> <span class="en-term">Client/Server</span> (عميل يطلب وخادم يقدم)، و<span class="en-term">P2P</span> (أجهزة متساوية تتبادل مباشرة).</li>
+                <li><strong>الكيابل:</strong> <span class="en-term">UTP</span> (أسلاك نحاسية مجدولة داخل بلاستيك). وفي <span class="en-term">Wi-Fi</span> يحتاج الراوتر نفسه إلى كابل للاتصال بالشبكة.</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "Which type of network provides access within a specific geographic area, such as a city?",
+                options: ["HAN", "LAN", "MAN", "PAN"],
+                correct: 2,
+                exp: "الشبكة الحضرية (MAN - Metropolitan Area Network) تغطي مساحة مدينة كاملة."
+              },
+              {
+                q: "What is a characteristic of unshielded twisted-pair (UTP) cables?",
+                options: [
+                  "They use glass fibers",
+                  "They consist of twisted copper wires surrounded by a plastic sheath",
+                  "They have no copper wires",
+                  "They are wireless"
+                ],
+                correct: 1,
+                exp: "كابلات UTP تتكون من أسلاك نحاسية مجدولة محاطة بغلاف بلاستيكي."
+              }
+            ]
+          },
+          {
+            id: "5-2",
+            title: "2. البرمجيات الخبيثة: Virus vs Worm vs Trojan vs Spyware",
+            important: true,
+            html: `
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-amber-400"><span class="en-term">Virus</span>:</strong> ينتشر عندما يفتح المستخدم ملفاً مصاباً (يحتاج تدخل بشري).</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-rose-400"><span class="en-term">Worm</span>:</strong> ينسخ نفسه وينتشر <strong>تلقائياً بدون تدخل المستخدم</strong>.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-purple-400"><span class="en-term">Trojan horse</span>:</strong> يتخفى كبرنامج مفيد ويثبت <span class="en-term">Backdoor</span> للتحكم عن بُعد.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-blue-400"><span class="en-term">Spyware</span>:</strong> يجمع بياناتك سراً دون موافقتك، ومنه <span class="en-term">Keystroke logger</span>.</div>
+              </div>
+            `,
+            questions: [
+              {
+                q: "Which type of malware actively seeks to replicate itself without user involvement?",
+                options: ["Virus", "Worm", "Trojan horse", "Adware"],
+                correct: 1,
+                exp: "الدودة (Worm) تنسخ نفسها وتنتشر عبر الشبكة تلقائياً دون الحاجة لتدخل المستخدم."
+              },
+              {
+                q: "What type of spyware specifically monitors keystrokes?",
+                options: ["Ransomware", "Keystroke logger", "Adware", "Firewall"],
+                correct: 1,
+                exp: "مسجل ضغطات المفاتيح (Keystroke logger) يراقب ويسجل كل ما تكتبه على لوحة المفاتيح."
+              }
+            ]
+          },
+          {
+            id: "5-3",
+            title: "3. الهندسة الاجتماعية، Cookies، والحماية الرقمية",
+            important: true,
+            html: `
+              <ul class="space-y-1.5 text-sm text-slate-300">
+                <li><strong><span class="en-term">Cookies</span>:</strong> ملفات نصية صغيرة تجمع بيانات التصفح وتستفيد منها <strong>الشركات وأصحاب المواقع</strong>.</li>
+                <li><strong>الهندسة الاجتماعية (<span class="en-term">Social engineering</span>):</strong> خداع بشري (مثل <span class="en-term">Phishing</span>) ويمكن تنفيذه حتى بدون معرفة مسبقة بالضحية.</li>
+                <li><strong>الحماية:</strong> استخدم إيميلاً ثانياً للتسوق، وفعل <span class="en-term">Firewall</span> و<span class="en-term">Antivirus</span> (الذي يعزل الفيروسات بـ <span class="en-term">Quarantining</span>).</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "Social engineering schemes can be executed without any prior knowledge of the victim.",
+                options: ["True", "False"],
+                correct: 0,
+                exp: "صحيح (True): هجمات الهندسة الاجتماعية مثل رسائل التصيد العشوائية يمكن تنفيذها دون معرفة مسبقة بالضحية."
+              },
+              {
+                q: "Which group typically benefits from the information collected by cookies?",
+                options: [
+                  "Website owners and companies",
+                  "Email service providers",
+                  "Consumers directly",
+                  "Hardware repair shops"
+                ],
+                correct: 0,
+                exp: "أصحاب المواقع والشركات (Website owners and companies) هم المستفيد الأساسي من بيانات ملفات تعريف الارتباط."
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== LESSON 6 ====================
+      {
+        lessonId: 6,
+        badge: "الدرس 6 • Meeting 6",
+        lessonTitle: "إدارة الأولويات وتدوين الملاحظات",
+        cards: [
+          {
+            id: "6-1",
+            title: "1. إدارة الأولويات وقاعدة ساعات المذاكرة",
+            important: true,
+            html: `
+              <ul class="space-y-2 text-sm text-slate-300">
+                <li><strong>لا يمكننا إدارة الوقت (<span class="en-term">Time</span>):</strong> الأسبوع <strong>168 ساعة</strong> للجميع، لذا ندير <strong>أولوياتنا (<span class="en-term">Priorities</span>)</strong>.</li>
+                <li><strong>قاعدة المذاكرة:</strong> خصص <strong>2 إلى 3 ساعات مذاكرة</strong> لكل ساعة محاضرة (10 ساعات محاضرات = 20 إلى 30 ساعة مذاكرة).</li>
+                <li><strong>أفضل طريقة للتخطيط:</strong> تقييم الضرورة وتخصيص الوقت بناءً عليها (<span class="en-term">Rate necessity and allocate time accordingly</span>)، والالتزام بخطة المقرر (<span class="en-term">Syllabus</span>).</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "According to the course book, we can't really manage _______; we manage priorities.",
+                options: ["Money", "Time", "Notes", "Folders"],
+                correct: 1,
+                exp: "لا يمكننا إدارة الوقت (Time) لأنه ثابت للجميع، بل ندير أولوياتنا ومهامنا."
+              },
+              {
+                q: "If a student spends 10 hours in class each week, how many hours should they dedicate to studying?",
+                options: ["10 to 15 hours", "20 to 30 hours", "35 to 45 hours", "5 to 10 hours"],
+                correct: 1,
+                exp: "بما أن القاعدة هي 2 إلى 3 ساعات مذاكرة لكل ساعة محاضرة، فإن 10 ساعات تتطلب 20 إلى 30 ساعة مذاكرة."
+              }
+            ]
+          },
+          {
+            id: "6-2",
+            title: "2. أنواع المسوفين الخمسة (Procrastinators) وتنظيم المكان",
+            important: true,
+            html: `
+              <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm mb-2">
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-amber-400">Perfectionist:</strong> يريد المثالية فيؤجل.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-amber-400">Dreamer:</strong> أفكار كبيرة بلا تنفيذ.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-amber-400">Worrier:</strong> يخاف المخاطرة.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><strong class="text-amber-400">Crisis Maker:</strong> ينتظر آخر لحظة.</div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300">• <strong><span class="en-term">Overdoer</span>:</strong> يقبل التزامات كثيرة لئلا يخذل الآخرين.<br/>
+              • <strong>مكان المذاكرة:</strong> لا تستخدمه لأنشطة متعددة (<span class="en-term">Multiple activities</span>) بل خصصه للمذاكرة فقط.</p>
+            `,
+            questions: [
+              {
+                q: "What do you call a procrastinator who tends to take on too many commitments to avoid disappointing others?",
+                options: ["Worrier", "Crisis Maker", "Dreamer", "Overdoer"],
+                correct: 3,
+                exp: "المبالغ في الالتزامات (Overdoer) يقول نعم للجميع خوفاً من إغضابهم فتتراكم عليه المهام."
+              },
+              {
+                q: "Which of the following is NOT recommended in your personal study space?",
+                options: [
+                  "Choosing a quiet environment",
+                  "Using the space for multiple activities",
+                  "Organizing files digitally",
+                  "Creating a message center"
+                ],
+                correct: 1,
+                exp: "لا يُنصح باستخدام مكان المذاكرة لأنشطة متعددة (مثل الأكل والألعاب) حتى يظل مرتبطاً بالتركيز فقط."
+              }
+            ]
+          },
+          {
+            id: "6-3",
+            title: "3. التوتر (Stress)، المشتتات، وتدوين الملاحظات",
+            important: true,
+            html: `
+              <ul class="space-y-1.5 text-sm text-slate-300">
+                <li><strong>أعراض التوتر:</strong> معرفية (<span class="en-term">Cognitive</span>)، عاطفية (<span class="en-term">Emotional</span>)، جسدية (<span class="en-term">Physical</span>)، وسلوكية (<span class="en-term">Behavioral</span> مثل التدخين وتغير الأكل).</li>
+                <li><strong>المشتتات في المحاضرة:</strong> <span class="en-term">Emotional</span> (قلق عائلي)، <span class="en-term">Electronic</span> (رسائل الجوال)، <span class="en-term">Physical</span> (إزعاج وحرارة)، <span class="en-term">Cultural</span> (اختلاف اللغة).</li>
+                <li><strong>تدوين الملاحظات (<span class="en-term">Note-taking</span>):</strong> نشاط شخصي يبقيك مركزاً ويساعدك على استرجاع النقاط المهمة.</li>
+              </ul>
+            `,
+            questions: [
+              {
+                q: "Ibrahim struggles to understand the Math class because he is worrying about a family issue. Which distraction is this?",
+                options: ["Electronic distraction", "Physical distraction", "Emotional distraction", "Cultural distraction"],
+                correct: 2,
+                exp: "الانشغال بمشكلة عائلية أو شخصية يُعد مشتتاً عاطفياً (Emotional distraction)."
+              },
+              {
+                q: "Smoking may be considered a response to which type of stress symptom?",
+                options: ["Emotional symptoms", "Behavioral symptoms", "Cognitive symptoms", "Physical symptoms"],
+                correct: 1,
+                exp: "التدخين وتغير عادات الأكل يُصنفان ضمن الأعراض السلوكية للتوتر (Behavioral symptoms)."
+              }
+            ]
+          }
+        ]
+      },
+
+      // ==================== LESSON 7 ====================
+      {
+        lessonId: 7,
+        badge: "الدرس 7 • زبدة الاختبار",
+        lessonTitle: "المراجعة النهائية (المقارنات والأرقام)",
+        cards: [
+          {
+            id: "7-1",
+            title: "1. أهم المقارنات السريعة (أسئلة: ما الفرق؟)",
+            important: true,
+            html: `
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800">• <strong><span class="en-term">Data</span> vs <span class="en-term">Information</span>:</strong> خام غير معالجة <strong>ضد</strong> منظمة ولها معنى.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800">• <strong><span class="en-term">RAM</span> vs <span class="en-term">ROM</span>:</strong> مؤقتة ومتطايرة <strong>ضد</strong> دائمة للقراءة فقط.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800">• <strong><span class="en-term">Virus</span> vs <span class="en-term">Worm</span>:</strong> يحتاج ملف مضيف وتدخل بشري <strong>ضد</strong> ينتشر تلقائياً.</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800">• <strong><span class="en-term">Client/Server</span> vs <span class="en-term">P2P</span>:</strong> خادم مركزي <strong>ضد</strong> اتصال مباشر بين أجهزة متساوية.</div>
+              </div>
+            `,
+            questions: [
+              {
+                q: "Which of the following statements is NOT true about P2P networks?",
+                options: [
+                  "All nodes are equal peers",
+                  "They rely on direct client/server communication",
+                  "Nodes share resources directly",
+                  "They can lead to efficient use of resources"
+                ],
+                correct: 1,
+                exp: "شبكات الند للند (P2P) لا تعتمد على خادم مركزي (Client/Server) بل تتواصل فيها الأجهزة مباشرة."
+              },
+              {
+                q: "When the computer is turned off, ROM loses all of its contents.",
+                options: ["True", "False"],
+                correct: 1,
+                exp: "خطأ (False): ذاكرة RAM هي التي تفقد محتواها عند إيقاف التشغيل، أما ROM فتحتفظ ببياناتها."
+              }
+            ]
+          },
+          {
+            id: "7-2",
+            title: "2. أرقام وتواريخ ومصطلحات حفظية للاختبار",
+            important: true,
+            html: `
+              <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">1969</span>: بداية ARPANET</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">1991</span>: بداية الويب WWW</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">168</span>: ساعات الأسبوع الثابتة</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">8 bits</span> = 1 Byte</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">Zombie</span>: جهاز يتحكم به هاكر</div>
+                <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800"><span class="en-term">Root directory</span>: القرص C:</div>
+              </div>
+            `,
+            questions: [
+              {
+                q: "What is the top of the Windows hierarchical filing structure (the C: drive) called?",
+                options: ["Subfolder", "Root directory", "Task Manager", "Hard copy"],
+                correct: 1,
+                exp: "أعلى مستوى في هيكل الملفات (القرص C:) يُسمى الدليل الجذري (Root directory)."
+              },
+              {
+                q: "E-commerce is the process of storing files and programs online.",
+                options: ["True", "False"],
+                correct: 1,
+                exp: "خطأ (False): تخزين الملفات والبرامج عبر الإنترنت هو الحوسبة السحابية (Cloud Computing)، أما التجارة الإلكترونية فهي البيع والشراء عبر الإنترنت."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Flatten all micro-cards into a single linear sequence for effortless Next/Prev stepping
+    const ALL_STEPS = [];
+    CURRICULUM.forEach((lesson, lIdx) => {
+      lesson.cards.forEach((card, cIdx) => {
+        ALL_STEPS.push({
+          globalIndex: ALL_STEPS.length,
+          lessonIndex: lIdx,
+          cardIndexInLesson: cIdx,
+          totalCardsInLesson: lesson.cards.length,
+          lessonId: lesson.lessonId,
+          badge: lesson.badge,
+          lessonTitle: lesson.lessonTitle,
+          card: card
+        });
+      });
+    });
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'tu170_micro_steps_v2';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (typeof state.currentStep !== 'number' || state.currentStep < 0 || state.currentStep >= ALL_STEPS.length) {
+      state.currentStep = 0;
+    }
+    if (!state.answers) state.answers = {}; // { [cardId]: [ans0, ans1] }
+    if (!state.completedCards) state.completedCards = {}; // { [cardId]: true }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgressIndicators();
+    }
+
+    // =========================================================================
+    // RENDER PROGRESS & SIDEBAR
+    // =========================================================================
+    function updateProgressIndicators() {
+      const total = ALL_STEPS.length;
+      const done = Object.keys(state.completedCards).length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('headerProgressText').textContent = `${done} / ${total} خطوة`;
+      document.getElementById('sidebarProgressPct').textContent = `${pct}%`;
+      document.getElementById('sidebarProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderSidebar() {
+      const navList = document.getElementById('lessonNavList');
+      navList.innerHTML = '';
+      const activeStepObj = ALL_STEPS[state.currentStep];
+
+      CURRICULUM.forEach((lesson, lIdx) => {
+        const isCurrentLesson = activeStepObj.lessonIndex === lIdx;
+        const doneInLesson = lesson.cards.filter(c => state.completedCards[c.id]).length;
+        const allLessonDone = doneInLesson === lesson.cards.length;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = `rounded-xl border transition-all overflow-hidden ${
+          isCurrentLesson ? 'bg-blue-950/20 border-blue-500/50' : 'bg-slate-900/50 border-slate-800/80'
+        }`;
+
+        // Lesson Header Button
+        const headerBtn = document.createElement('button');
+        headerBtn.className = 'w-full text-right p-3 flex items-center justify-between gap-2 hover:bg-slate-800/50 transition';
+        headerBtn.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="shrink-0 w-6 h-6 rounded-lg text-xs font-en font-bold flex items-center justify-center ${
+              allLessonDone
+                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                : isCurrentLesson
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-slate-800 text-slate-400'
+            }">
+              ${allLessonDone ? '✓' : lesson.lessonId}
+            </span>
+            <span class="text-xs font-extrabold truncate ${isCurrentLesson ? 'text-blue-300' : 'text-slate-200'}">
+              ${lesson.lessonTitle}
+            </span>
+          </div>
+          <span class="text-[11px] font-en text-slate-400 shrink-0">${doneInLesson}/${lesson.cards.length}</span>
+        `;
+
+        headerBtn.addEventListener('click', () => {
+          const firstStepOfLesson = ALL_STEPS.findIndex(s => s.lessonIndex === lIdx);
+          goToStep(firstStepOfLesson);
+          closeMobileSidebar();
+        });
+
+        wrapper.appendChild(headerBtn);
+
+        // Show sub-cards list for the currently active lesson
+        if (isCurrentLesson) {
+          const subList = document.createElement('div');
+          subList.className = 'px-2.5 pb-2.5 pt-1 space-y-1 border-t border-slate-800/70';
+          lesson.cards.forEach((c, cIdx) => {
+            const globalIdx = ALL_STEPS.findIndex(s => s.card.id === c.id);
+            const isCardActive = globalIdx === state.currentStep;
+            const isCardDone = !!state.completedCards[c.id];
+
+            const subBtn = document.createElement('button');
+            subBtn.className = `w-full text-right px-2.5 py-1.5 rounded-lg text-[11px] flex items-center gap-2 transition ${
+              isCardActive
+                ? 'bg-blue-600 text-white font-bold'
+                : 'text-slate-300 hover:bg-slate-800'
+            }`;
+            subBtn.innerHTML = `
+              <span class="shrink-0 font-en">${isCardDone ? '✓' : (cIdx + 1) + '.'}</span>
+              <span class="truncate">${c.title.replace(/^\d+\.\s*/, '')}</span>
+            `;
+            subBtn.addEventListener('click', () => {
+              goToStep(globalIdx);
+              closeMobileSidebar();
+            });
+            subList.appendChild(subBtn);
+          });
+          wrapper.appendChild(subList);
+        }
+
+        navList.appendChild(wrapper);
+      });
+    }
+
+    // =========================================================================
+    // RENDER CURRENT MICRO-CARD & INLINE CHECKPOINT QUESTIONS
+    // =========================================================================
+    function goToStep(stepIdx) {
+      if (stepIdx < 0 || stepIdx >= ALL_STEPS.length) return;
+      state.currentStep = stepIdx;
+      persistState();
+      renderCurrentStep();
+      renderSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentStep() {
+      const step = ALL_STEPS[state.currentStep];
+      const card = step.card;
+
+      // Top Step Bar
+      document.getElementById('lessonMeetingBadge').textContent = step.badge;
+      document.getElementById('lessonNameSmall').textContent = step.lessonTitle;
+      const stepStr = `خطوة ${step.cardIndexInLesson + 1} من ${step.totalCardsInLesson}`;
+      document.getElementById('stepCounterText').textContent = stepStr;
+      document.getElementById('bottomStepHint').textContent = `${step.lessonTitle} • ${stepStr}`;
+
+      // Segmented Dots Bar
+      const dotsBar = document.getElementById('stepDotsBar');
+      dotsBar.innerHTML = '';
+      for (let i = 0; i < step.totalCardsInLesson; i++) {
+        const dot = document.createElement('button');
+        const targetGlobalIdx = step.globalIndex - step.cardIndexInLesson + i;
+        const targetCardId = ALL_STEPS[targetGlobalIdx].card.id;
+        const isCurrent = i === step.cardIndexInLesson;
+        const isDone = !!state.completedCards[targetCardId];
+
+        dot.className = `h-2 flex-1 rounded-full transition-all ${
+          isCurrent
+            ? 'bg-blue-500 ring-2 ring-blue-500/30'
+            : isDone
+              ? 'bg-emerald-500'
+              : 'bg-slate-800 hover:bg-slate-700'
+        }`;
+        dot.title = `انتقل للخطوة ${i + 1}`;
+        dot.addEventListener('click', () => goToStep(targetGlobalIdx));
+        dotsBar.appendChild(dot);
+      }
+
+      // Micro-Card Content
+      document.getElementById('cardTitle').textContent = card.title;
+      const impBadge = document.getElementById('cardImportantBadge');
+      if (card.important) impBadge.classList.remove('hidden');
+      else impBadge.classList.add('hidden');
+      document.getElementById('cardContent').innerHTML = card.html;
+
+      // Inline Checkpoint Questions (1-2 questions for this card)
+      renderCheckpointQuestions(card);
+
+      // Bottom Prev / Next Buttons
+      const prevBtn = document.getElementById('prevStepBtn');
+      const nextBtn = document.getElementById('nextStepBtn');
+      const nextLabel = document.getElementById('nextStepLabel');
+      const nextHint = document.getElementById('bottomNextLessonHint');
+
+      prevBtn.disabled = state.currentStep === 0;
+
+      if (state.currentStep === ALL_STEPS.length - 1) {
+        nextLabel.textContent = 'إنهاء المقرر 🎉';
+        nextHint.textContent = 'هذه آخر جزئية في المراجعة النهائية';
+      } else if (step.cardIndexInLesson === step.totalCardsInLesson - 1) {
+        const nextLesson = ALL_STEPS[state.currentStep + 1];
+        nextLabel.textContent = 'الدرس التالي';
+        nextHint.textContent = `التالي: ${nextLesson.lessonTitle}`;
+      } else {
+        nextLabel.textContent = 'التالي';
+        nextHint.textContent = 'انتقل للجزئية التالية في الدرس';
+      }
+    }
+
+    function renderCheckpointQuestions(card) {
+      const container = document.getElementById('checkpointQuestionsList');
+      container.innerHTML = '';
+
+      if (!state.answers[card.id]) {
+        state.answers[card.id] = new Array(card.questions.length).fill(null);
+      }
+      const userAnsArr = state.answers[card.id];
+      const answeredCount = userAnsArr.filter(a => a !== null).length;
+
+      const statusBadge = document.getElementById('cardCheckStatus');
+      statusBadge.textContent = `${answeredCount} / ${card.questions.length} محلول`;
+      if (answeredCount === card.questions.length) {
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        state.completedCards[card.id] = true;
+        persistState();
+        renderSidebar();
+      } else {
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400';
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      card.questions.forEach((qObj, qIdx) => {
+        const chosenIdx = userAnsArr[qIdx];
+        const isAnswered = chosenIdx !== null;
+
+        const qBlock = document.createElement('div');
+        qBlock.className = 'p-4 rounded-xl bg-slate-900/70 border border-slate-800/90';
+
+        // Question Prompt
+        const promptEl = document.createElement('div');
+        promptEl.className = 'en-block mb-3';
+        promptEl.innerHTML = `
+          <span class="text-[11px] font-bold text-blue-400 block mb-1">Question ${qIdx + 1}:</span>
+          <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${qObj.q}</p>
+        `;
+        qBlock.appendChild(promptEl);
+
+        // Options
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'space-y-2 en-block';
+
+        qObj.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          let cls = 'bg-slate-950/70 border-slate-800 hover:border-blue-500/60 hover:bg-slate-800/70 text-slate-200';
+          let badgeCls = 'bg-slate-800 text-slate-400 border-slate-700';
+
+          if (isAnswered) {
+            if (oIdx === qObj.correct) {
+              cls = 'bg-emerald-950/50 border-emerald-500/70 text-emerald-100';
+              badgeCls = 'bg-emerald-600 text-white border-emerald-500';
+            } else if (oIdx === chosenIdx) {
+              cls = 'bg-rose-950/50 border-rose-500/70 text-rose-100';
+              badgeCls = 'bg-rose-600 text-white border-rose-500';
+            } else {
+              cls = 'bg-slate-950/30 border-slate-800/50 text-slate-500 opacity-65';
+            }
+          }
+
+          btn.className = `w-full flex items-center gap-2.5 p-3 rounded-xl border text-left text-xs sm:text-sm font-medium transition ${cls}`;
+          btn.disabled = isAnswered;
+          btn.innerHTML = `
+            <span class="shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold ${badgeCls}">
+              ${letters[oIdx] || oIdx + 1}
+            </span>
+            <span>${optText}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            if (state.answers[card.id][qIdx] !== null) return;
+            state.answers[card.id][qIdx] = oIdx;
+            persistState();
+            renderCheckpointQuestions(card);
+            // Update dots bar color if card just completed
+            if (state.answers[card.id].every(a => a !== null)) {
+              renderCurrentStep();
+            }
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        qBlock.appendChild(optsWrap);
+
+        // Immediate Arabic Explanation
+        if (isAnswered) {
+          const isRight = chosenIdx === qObj.correct;
+          const expDiv = document.createElement('div');
+          expDiv.className = `mt-3 p-3 rounded-xl border-r-4 bg-slate-950/80 border border-slate-800 text-xs sm:text-sm leading-relaxed ${
+            isRight ? 'border-r-emerald-500' : 'border-r-rose-500'
+          }`;
+          expDiv.innerHTML = `
+            <div class="font-extrabold mb-1 ${isRight ? 'text-emerald-400' : 'text-rose-400'}">
+              ${isRight ? '✓ إجابة صحيحة!' : `✕ الإجابة الصحيحة هي (${letters[qObj.correct]})`}
+            </div>
+            <p class="text-slate-200">${qObj.exp}</p>
+          `;
+          qBlock.appendChild(expDiv);
+        }
+
+        container.appendChild(qBlock);
+      });
+    }
+
+    // =========================================================================
+    // NAVIGATION BUTTON LISTENERS
+    // =========================================================================
+    document.getElementById('prevStepBtn').addEventListener('click', () => {
+      if (state.currentStep > 0) {
+        goToStep(state.currentStep - 1);
+      }
+    });
+
+    document.getElementById('nextStepBtn').addEventListener('click', () => {
+      // Mark current card visited/completed when user clicks Next
+      const currentCard = ALL_STEPS[state.currentStep].card;
+      state.completedCards[currentCard.id] = true;
+      persistState();
+
+      if (state.currentStep < ALL_STEPS.length - 1) {
+        goToStep(state.currentStep + 1);
+      } else {
+        renderSidebar();
+        const modal = document.getElementById('allDoneModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      const modal = document.getElementById('allDoneModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('restartFromZeroBtn').addEventListener('click', () => {
+      const modal = document.getElementById('allDoneModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      goToStep(0);
+    });
+
+    // =========================================================================
+    // MOBILE SIDEBAR, THEME & RESET CONTROLS
+    // =========================================================================
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+
+    function openMobileSidebar() {
+      if (sidebar) sidebar.classList.remove('translate-x-full');
+      if (backdrop) backdrop.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      if (sidebar) sidebar.classList.add('translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    const mobileMenuBtnEl = document.getElementById('mobileMenuBtn');
+    const closeSidebarBtnEl = document.getElementById('closeSidebarBtn');
+    if (mobileMenuBtnEl) mobileMenuBtnEl.addEventListener('click', openMobileSidebar);
+    if (closeSidebarBtnEl) closeSidebarBtnEl.addEventListener('click', closeMobileSidebar);
+    if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.classList.contains('dark');
+      if (isDark) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeLabel').textContent = 'داكن';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeLabel').textContent = 'فاتح';
+      }
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      state = { currentStep: 0, answers: {}, completedCards: {} };
+      persistState();
+      goToStep(0);
+    });
+
+    // =========================================================================
+    // GLOSSARY DATA (76 ESSENTIAL TERMS ORGANIZED BY MEETINGS 1..6)
+    // =========================================================================
+    const GLOSSARY_CATEGORIES = [
+      { id: 'all', label: 'جميع المحاضرات' },
+      { id: 'm1', label: 'Meeting 1: الأساسيات والعتاد' },
+      { id: 'm2', label: 'Meeting 2: الذاكرة والإنترنت' },
+      { id: 'm3', label: 'Meeting 3: التفكير الناقد' },
+      { id: 'm4', label: 'Meeting 4: البرمجيات والأنظمة' },
+      { id: 'm5', label: 'Meeting 5: الشبكات والأمان' },
+      { id: 'm6', label: 'Meeting 6: الأولويات والملاحظات' }
+    ];
+
+    const GLOSSARY_TERMS = [
+      // Meeting 1
+      { cat: 'm1', term: 'Computer Literacy', ar: 'الإلمام بالحاسب', def: 'القدرة على استخدام الحاسب والتقنية بوعي وأمان لتجنب المخاطر والوصول لمعلومات موثوقة.' },
+      { cat: 'm1', term: 'Artificial Intelligence (AI)', ar: 'الذكاء الاصطناعي', def: 'أنظمة حاسوبية تؤدي مهام تتطلب ذكاءً بشرياً مثل التعلم وحل المشكلات واتخاذ القرار.' },
+      { cat: 'm1', term: 'Ethics', ar: 'الأخلاقيات', def: 'مبادئ وإرشادات سلوكية غير مكتوبة تتشكل من الدين والأسرة والمجتمع.' },
+      { cat: 'm1', term: 'Laws', ar: 'القوانين', def: 'معايير وقواعد مكتوبة ورسمية ملزمة وتنطبق على الجميع.' },
+      { cat: 'm1', term: 'Intellectual Property', ar: 'الملكية الفكرية', def: 'نتاج إبداع ومعرفة الشخص (برامج، كتابات، موسيقى) وتحميها حقوق النشر وبراءات الاختراع.' },
+      { cat: 'm1', term: 'Plagiarism', ar: 'الانتحال العلمي', def: 'نسخ نص أو فكرة أو إعادة صياغتها دون الإشارة إلى المصدر الأصلي.' },
+      { cat: 'm1', term: 'Data', ar: 'البيانات', def: 'حقائق خام غير معالجة (نصوص، أرقام، صور، أصوات) ليس لها معنى بمفردها.' },
+      { cat: 'm1', term: 'Information', ar: 'المعلومات', def: 'بيانات تمت معالجتها وتنظيمها بحيث أصبحت ذات معنى وفائدة.' },
+      { cat: 'm1', term: 'Binary Language', ar: 'اللغة الثنائية', def: 'لغة الحاسب الأساسية وتتكون من رقمين فقط هما 0 و 1.' },
+      { cat: 'm1', term: 'Bit & Byte', ar: 'البت والبايت', def: 'البت (Bit) أصغر وحدة (0 أو 1)، وكل 8 Bits تساوي 1 Byte وتمثل حرفاً واحداً.' },
+      { cat: 'm1', term: 'Hardware', ar: 'العتاد الصلب', def: 'الأجزاء المادية الملموسة في الحاسب مثل الشاشة ولوحة المفاتيح والمعالج.' },
+      { cat: 'm1', term: 'Software', ar: 'البرمجيات', def: 'مجموعة التعليمات والبرامج غير الملموسة التي تخبر الحاسب بما يجب فعله.' },
+      { cat: 'm1', term: 'Digital Convergence', ar: 'التقارب الرقمي', def: 'دمج وظائف عدة أجهزة منفصلة (كاميرا، GPS، هاتف، مشغل صوت) في جهاز واحد كالهاتف الذكي.' },
+      { cat: 'm1', term: 'Ultrabook', ar: 'ألترابوك', def: 'حاسب محمول نحيف وخفيف جداً لا يحتوي على مشغل أقراص (Optical drive).' },
+      { cat: 'm1', term: 'Chromebook', ar: 'كروم بوك', def: 'حاسب محمول يعمل بنظام Chrome OS ومصمم ليبقى متصلاً بالإنترنت ويعتمد على السحابة.' },
+      { cat: 'm1', term: 'Supercomputer', ar: 'الحاسوب الفائق', def: 'أسرع أنواع الحواسيب، ينفذ حسابات معقدة لبرامج قليلة بأقصى سرعة (مثل التنبؤ بالطقس و IBM Summit).' },
+      { cat: 'm1', term: 'Mainframe', ar: 'الحاسوب المركزي', def: 'حاسوب ضخم ومكلف يخدم مئات المستخدمين ويشغل برامج كثيرة في وقت واحد (مثل شركات التأمين).' },
+      { cat: 'm1', term: 'Embedded Computer', ar: 'الحاسوب المدمج', def: 'شريحة حاسوبية مبرمجة ومخفية داخل جهاز آخر (كالغسالات والسيارات) لأداء مهام محددة تلقائياً.' },
+
+      // Meeting 2
+      { cat: 'm2', term: 'Magnetometer', ar: 'مقياس المغناطيسية', def: 'مستشعر في الهاتف يكشف المجالات المغناطيسية وتستخدمه تطبيقات البوصلة.' },
+      { cat: 'm2', term: 'Proximity Sensor', ar: 'مستشعر التقارب', def: 'مستشعر يكتشف اقتراب الهاتف من الأذن أثناء المكالمة فيطفئ الشاشة تلقائياً.' },
+      { cat: 'm2', term: 'Pedometer Sensor', ar: 'مستشعر عداد الخطوات', def: 'مستشعر يسجل ويحسب عدد الخطوات التي يمشيها المستخدم.' },
+      { cat: 'm2', term: 'Stylus', ar: 'القلم الرقمي', def: 'أداة إدخال تشبه القلم تُستخدم للنقر والكتابة والرسم على شاشات اللمس.' },
+      { cat: 'm2', term: 'Soft Copy vs Hard Copy', ar: 'النسخة الرقمية مقابل المطبوعة', def: 'Soft copy ما يُعرض على الشاشة ولا يُلمس، و Hard copy الورقة المطبوعة الملموسة.' },
+      { cat: 'm2', term: 'Motherboard', ar: 'اللوحة الأم', def: 'اللوحة الإلكترونية الرئيسية داخل صندوق الحاسب التي تربط المعالج والذاكرة وباقي المكونات.' },
+      { cat: 'm2', term: 'CPU', ar: 'وحدة المعالجة المركزية', def: 'عقل الحاسب المسؤول عن تفسير وتنفيذ جميع أوامر البرامج وتحويل البيانات إلى معلومات.' },
+      { cat: 'm2', term: 'RAM (Volatile)', ar: 'ذاكرة الوصول العشوائي (مؤقتة)', def: 'ذاكرة مؤقتة تفقد محتوياتها عند انقطاع الكهرباء، ويجب تحميل أي برنامج فيها ليشتغل.' },
+      { cat: 'm2', term: 'ROM (Nonvolatile)', ar: 'ذاكرة القراءة فقط (دائمة)', def: 'ذاكرة دائمة لا تفقد بياناتها بانقطاع الكهرباء وتحتوي على تعليمات بدء تشغيل الجهاز.' },
+      { cat: 'm2', term: 'SSD (Solid-State Drive)', ar: 'قرص الحالة الصلبة', def: 'وحدة تخزين سريعة لا تحتوي على أجزاء متحركة، تعمل بدون صوت وتستهلك طاقة قليلة.' },
+      { cat: 'm2', term: 'URL', ar: 'محدد موقع الموارد (رابط الويب)', def: 'العنوان الكامل الذي يحدد موقع صفحة أو ملف على الويب مثل https://www.arabou.edu.' },
+      { cat: 'm2', term: 'TLD (Top-Level Domain)', ar: 'نطاق المستوى الأعلى', def: 'الجزء الأخير من اسم النطاق ويحدد نوع الجهة مثل .com (تجاري) و .edu (تعليمي) و .mil (عسكري).' },
+      { cat: 'm2', term: 'HTTPS', ar: 'بروتوكول نقل النص التشعبي الآمن', def: 'بروتوكول تصفح مشفر وآمن، ويشير حرف s إلى Secure.' },
+      { cat: 'm2', term: 'Spider / Crawler', ar: 'العنكبوت (زاحف الويب)', def: 'برنامج في محرك البحث يزحف باستمرار عبر الإنترنت لجمع بيانات الصفحات وفهرستها.' },
+      { cat: 'm2', term: 'Currency (Web Evaluation)', ar: 'الحداثة (تقييم المواقع)', def: 'معيار يقيس مدى حداثة المعلومات في الموقع وتاريخ آخر تحديث لها.' },
+      { cat: 'm2', term: 'Authority', ar: 'الموثوقية / السلطة العلمية', def: 'معيار يتحقق من خبرة الكاتب وتخصصه ومدى رسمية الجهة الناشرة للموقع.' },
+      { cat: 'm2', term: 'Objectivity', ar: 'الموضوعية', def: 'معيار يقيس مدى حيادية المحتوى وخلوه من التحيز الشخصي أو الإعلاني.' },
+      { cat: 'm2', term: 'Accuracy', ar: 'الدقة', def: 'معيار يتأكد من صحة المعلومات وخلوها من الأخطاء ومراجعتها علمياً.' },
+      { cat: 'm2', term: 'Cloud Computing', ar: 'الحوسبة السحابية', def: 'تخزين البيانات وتشغيل التطبيقات عبر الإنترنت والوصول إليها من أي جهاز متصل.' },
+
+      // Meeting 3
+      { cat: 'm3', term: 'Critical Thinking', ar: 'التفكير الناقد', def: 'عملية تفكير منطقية ومنظمة لتقييم الحقائق والأدلة بموضوعية قبل اتخاذ القرار.' },
+      { cat: 'm3', term: 'Confirmation Bias', ar: 'الانحياز التأكيدي', def: 'ميل الشخص للبحث عن المعلومات التي تؤيد قناعاته المسبقة وتجاهل ما يخالفها.' },
+      { cat: 'm3', term: 'R.E.D. Model', ar: 'نموذج التفكير الناقد', def: 'نموذج يتكون من: التعرف على الافتراضات (Recognize)، تقييم المعلومات (Evaluate)، واستخلاص النتائج (Draw).' },
+      { cat: 'm3', term: 'C.A.R.L.', ar: 'لغة التفكير الناقد', def: 'معايير الحجة القوية: الوضوح (Clarity)، الدقة (Accuracy)، الصلة (Relevance)، والمنطق (Logic).' },
+      { cat: 'm3', term: "Bloom's Taxonomy", ar: 'تصنيف بلوم', def: 'هرم يضم 6 مستويات للتعلم تبدأ بالتذكر والفهم وتصل للتطبيق والتحليل والتقييم والابتكار.' },
+      { cat: 'm3', term: 'Brainstorming', ar: 'العصف الذهني', def: 'توليد أكبر عدد ممكن من الأفكار والحلول دون الحكم عليها أو نقدها أثناء الطرح.' },
+      { cat: 'm3', term: 'Test Anxiety', ar: 'قلق الاختبار', def: 'شعور بالتوتر والخوف قبل أو أثناء الاختبار بسبب ضعف الاستعداد أو الخوف من النتائج.' },
+      { cat: 'm3', term: 'Academic Integrity', ar: 'النزاهة الأكاديمية', def: 'الالتزام بأداء الأعمال والاختبارات بجهدك الشخصي دون غش أو مساعدة غير مصرح بها.' },
+
+      // Meeting 4
+      { cat: 'm4', term: 'System Software', ar: 'برمجيات النظام', def: 'البرمجيات التي تشغّل الحاسب وتنسق بين العتاد والتطبيقات (أهمها نظام التشغيل).' },
+      { cat: 'm4', term: 'Application Software', ar: 'البرمجيات التطبيقية', def: 'برامج تساعد المستخدم على إنجاز مهامه اليومية مثل Word و Excel والمتصفحات.' },
+      { cat: 'm4', term: 'Proprietary (Commercial)', ar: 'البرمجيات التجارية / المحتكرة', def: 'برامج تطورها شركات وتبيعها بغرض الربح مع قيود ترخيص (مثل Microsoft 365).' },
+      { cat: 'm4', term: 'Open Source Software', ar: 'البرمجيات مفتوحة المصدر', def: 'برامج مجانية كودها متاح للجميع وقيود ترخيصها قليلة (مثل Linux و LibreOffice).' },
+      { cat: 'm4', term: 'Operating System (OS)', ar: 'نظام التشغيل', def: 'البرنامج الأساسي الذي لا يعمل الحاسب بدونه ويدير المعالج والذاكرة والأجهزة الطرفية.' },
+      { cat: 'm4', term: 'RTOS', ar: 'نظام التشغيل في الوقت الفعلي', def: 'نظام مدمج يؤدي مهام متكررة بتوقيت دقيق وبأقل تدخل من المستخدم (في السيارات والأجهزة الطبية).' },
+      { cat: 'm4', term: 'GUI', ar: 'واجهة المستخدم الرسومية', def: 'واجهة تعتمد على الأيقونات والنوافذ والنقر بالماوس وتستخدمها معظم الأنظمة الحديثة.' },
+      { cat: 'm4', term: 'Root Directory', ar: 'الدليل الجذري', def: 'أعلى مستوى في هيكل تنظيم الملفات في ويندوز ويمثله القرص C:.' },
+      { cat: 'm4', term: 'Utility Programs', ar: 'البرامج الخدمية', def: 'برامج مساعدة لصيانة النظام وإدارته مثل Disk Cleanup و Task Manager.' },
+      { cat: 'm4', term: 'Disk Defragmenter', ar: 'أداة إلغاء تجزئة القرص', def: 'أداة خدمية تعيد ترتيب البيانات المبعثرة على القرص الصلب لتسريع الوصول للملفات.' },
+
+      // Meeting 5
+      { cat: 'm5', term: 'Node', ar: 'عقدة الشبكة', def: 'أي جهاز متصل بالشبكة سواء كان حاسوباً أو طابعة أو راوتر أو جهاز ألعاب.' },
+      { cat: 'm5', term: 'LAN & HAN', ar: 'الشبكة المحلية والمنزلية', def: 'LAN تغطي منطقة جغرافية صغيرة كمبنى أو مكتب، و HAN شبكة محلية داخل المنزل.' },
+      { cat: 'm5', term: 'MAN & WAN', ar: 'الشبكة الحضرية والواسعة', def: 'MAN تغطي مدينة كاملة، بينما WAN تغطي مسافات شاسعة بين المدن والدول كالإنترنت.' },
+      { cat: 'm5', term: 'Client / Server', ar: 'العميل / الخادم', def: 'بنية شبكة يطلب فيها العميل (Client) البيانات ويقوم الخادم المركزي (Server) بتوفيرها.' },
+      { cat: 'm5', term: 'Peer-to-Peer (P2P)', ar: 'شبكة الند للند', def: 'شبكة تتساوى فيها جميع الأجهزة في الصلاحيات وتتواصل وتتبادل الملفات مباشرة دون خادم.' },
+      { cat: 'm5', term: 'UTP Cable', ar: 'الكابل المزدوج المجدول غير المحمي', def: 'كابل شبكة يتكون من أسلاك نحاسية مجدولة داخل غلاف بلاستيكي.' },
+      { cat: 'm5', term: 'Malware', ar: 'البرمجيات الخبيثة', def: 'أي برنامج مصمم بنية خبيثة لإلحاق الضرر بالجهاز أو سرقة البيانات.' },
+      { cat: 'm5', term: 'Virus', ar: 'الفيروس', def: 'برنامج خبيث يلتصق بملف مضيف ويحتاج لتدخل بشري (فتح الملف) لكي ينتشر.' },
+      { cat: 'm5', term: 'Worm', ar: 'الدودة', def: 'برمجية خبيثة تنسخ نفسها وتنتشر تلقائياً عبر الشبكات دون الحاجة لملف مضيف أو تدخل بشري.' },
+      { cat: 'm5', term: 'Trojan Horse', ar: 'حصان طروادة', def: 'برنامج يتظاهر بأنه مفيد أو لعبة، لكنه يثبت باباً خلفياً (Backdoor) ليسمح للمخترق بالتحكم بالجهاز.' },
+      { cat: 'm5', term: 'Spyware & Keystroke Logger', ar: 'برامج التجسس ومسجل المفاتيح', def: 'Spyware يجمع بياناتك سراً، و Keystroke logger يسجل ضغطات لوحة المفاتيح لسرقة كلمات المرور.' },
+      { cat: 'm5', term: 'Phishing', ar: 'التصيد الاحتيالي', def: 'خدعة إلكترونية (غالباً عبر الإيميل) لانتحال صفة جهة رسمية وسرقة بياناتك الحساسة.' },
+      { cat: 'm5', term: 'Social Engineering', ar: 'الهندسة الاجتماعية', def: 'استغلال التلاعب النفسي والمهارات الاجتماعية لخداع الضحايا وكشف معلوماتهم السرية.' },
+      { cat: 'm5', term: 'Firewall', ar: 'جدار الحماية', def: 'برنامج أو جهاز يراقب حركة الشبكة ويمنع الوصول غير المصرح به ويحمي عنوان جهازك.' },
+      { cat: 'm5', term: 'Quarantining', ar: 'العزل (الحجر الصحي)', def: 'إجراء يقوم به مضاد الفيروسات لإيقاف الملف المصاب وعزله في مكان آمن لمنع تشغيله.' },
+      { cat: 'm5', term: 'Cookies', ar: 'ملفات تعريف الارتباط', def: 'ملفات نصية صغيرة يحفظها الموقع على جهازك لتتبع تفضيلاتك وتستفيد منها الشركات.' },
+
+      // Meeting 6
+      { cat: 'm6', term: 'Priority Management', ar: 'إدارة الأولويات', def: 'تنظيم المهام والوقت والمكان بناءً على الأهمية، لأن الوقت ثابت (168 ساعة بالأسبوع) لا يُدار.' },
+      { cat: 'm6', term: 'Procrastination', ar: 'التسويف / المماطلة', def: 'تأجيل إنجاز المهام الضرورية والمطلوبة الآن إلى وقت لاحق.' },
+      { cat: 'm6', term: 'Overdoer', ar: 'المبالغ في الالتزامات', def: 'نوع من المسوفين يقبل التزامات ومهام كثيرة خوفاً من إغضاب الآخرين أو خذلانهم.' },
+      { cat: 'm6', term: 'Crisis Maker', ar: 'صانع الأزمات', def: 'نوع من المسوفين يؤجل العمل عمداً حتى اللحظة الأخيرة بدعوى أنه يعمل أفضل تحت الضغط.' },
+      { cat: 'm6', term: 'Activation Energy', ar: 'طاقة التنشيط', def: 'الشرارة أو المجهود الأولي البسيط الذي يكسر حاجز الكسل ويجعلك تبدأ المهمة.' },
+      { cat: 'm6', term: 'Spidergram (Mind Map)', ar: 'الخريطة الذهنية / العنكبوتية', def: 'أسلوب تدوين ملاحظات بصري سريع التنظيم ومفيد للمراجعة قبل الاختبار.' }
+    ];
+
+    // =========================================================================
+    // GLOSSARY RENDERING & INTERACTIONS
+    // =========================================================================
+    let activeGlossaryCat = 'all';
+    let glossaryMemoryMode = false;
+
+    function switchWorkspace(mode) {
+      const lessonsWs = document.getElementById('lessonsWorkspace');
+      const glossaryWs = document.getElementById('glossaryWorkspace');
+      const lessonsTab = document.getElementById('navLessonsTab');
+      const glossaryTab = document.getElementById('navGlossaryTab');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+      if (mode === 'glossary') {
+        lessonsWs.classList.add('hidden');
+        glossaryWs.classList.remove('hidden');
+        mobileMenuBtn.classList.add('invisible');
+        glossaryTab.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-1.5';
+        lessonsTab.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+        renderGlossary();
+      } else {
+        glossaryWs.classList.add('hidden');
+        lessonsWs.classList.remove('hidden');
+        mobileMenuBtn.classList.remove('invisible');
+        lessonsTab.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-1.5';
+        glossaryTab.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+      }
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderGlossaryFilters() {
+      const pillsWrap = document.getElementById('glossaryFilterPills');
+      pillsWrap.innerHTML = '';
+      GLOSSARY_CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        const isActive = activeGlossaryCat === cat.id;
+        btn.className = `shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+          isActive
+            ? 'bg-blue-600 border-blue-500 text-white shadow'
+            : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-600'
+        }`;
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          activeGlossaryCat = cat.id;
+          renderGlossaryFilters();
+          renderGlossary();
+        });
+        pillsWrap.appendChild(btn);
+      });
+    }
+
+    function renderGlossary() {
+      const query = document.getElementById('glossarySearchInput').value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearGlossarySearchBtn');
+      if (query.length > 0) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      const filtered = GLOSSARY_TERMS.filter(item => {
+        const matchCat = activeGlossaryCat === 'all' || item.cat === activeGlossaryCat;
+        if (!matchCat) return false;
+        if (!query) return true;
+        return (
+          item.term.toLowerCase().includes(query) ||
+          item.ar.toLowerCase().includes(query) ||
+          item.def.toLowerCase().includes(query)
+        );
+      });
+
+      document.getElementById('glossaryCountBadge').textContent = `${filtered.length} مصطلح`;
+
+      const grid = document.getElementById('glossaryGrid');
+      const emptyState = document.getElementById('glossaryEmptyState');
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      const catMap = {};
+      GLOSSARY_CATEGORIES.forEach(c => { catMap[c.id] = c.label.split(':')[0]; });
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-[#111827] border border-slate-800 hover:border-blue-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition shadow-md';
+
+        const headerHtml = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-en font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700/70">
+                ${catMap[item.cat] || ''}
+              </span>
+            </div>
+            <h3 class="en-block text-base sm:text-lg font-bold text-blue-400 mb-2 leading-snug">
+              ${item.term}
+            </h3>
+          </div>
+        `;
+
+        const bodyDiv = document.createElement('div');
+        if (glossaryMemoryMode) {
+          bodyDiv.innerHTML = `
+            <div class="mt-2 pt-2.5 border-t border-slate-800/80">
+              <button type="button" class="reveal-term-btn w-full py-2.5 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-extrabold transition">
+                👁️ اضغط لإظهار المعنى والتعريف
+              </button>
+              <div class="term-details hidden mt-2 space-y-1.5">
+                <div class="text-sm font-extrabold text-emerald-400">${item.ar}</div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.def}</p>
+              </div>
+            </div>
+          `;
+          const revealBtn = bodyDiv.querySelector('.reveal-term-btn');
+          const detailsBox = bodyDiv.querySelector('.term-details');
+          revealBtn.addEventListener('click', () => {
+            revealBtn.classList.add('hidden');
+            detailsBox.classList.remove('hidden');
+          });
+        } else {
+          bodyDiv.innerHTML = `
+            <div class="mt-1 pt-2.5 border-t border-slate-800/80 space-y-1.5">
+              <div class="text-sm font-extrabold text-emerald-400">${item.ar}</div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.def}</p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = headerHtml;
+        card.appendChild(bodyDiv);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('navLessonsTab').addEventListener('click', () => switchWorkspace('lessons'));
+    document.getElementById('navGlossaryTab').addEventListener('click', () => switchWorkspace('glossary'));
+
+    document.getElementById('glossarySearchInput').addEventListener('input', renderGlossary);
+    document.getElementById('clearGlossarySearchBtn').addEventListener('click', () => {
+      document.getElementById('glossarySearchInput').value = '';
+      renderGlossary();
+    });
+
+    document.getElementById('toggleMemoryModeBtn').addEventListener('click', () => {
+      glossaryMemoryMode = !glossaryMemoryMode;
+      const icon = document.getElementById('memoryModeIcon');
+      const text = document.getElementById('memoryModeText');
+      if (glossaryMemoryMode) {
+        icon.textContent = '🙈';
+        text.textContent = 'وضع الحفظ: مفعّل (إخفاء)';
+      } else {
+        icon.textContent = '👁️';
+        text.textContent = 'وضع الحفظ: إظهار الكل';
+      }
+      renderGlossary();
+    });
+
+    // Boot App
+    updateProgressIndicators();
+    renderSidebar();
+    renderCurrentStep();
+    renderGlossaryFilters();
+    renderGlossary();
+  </script>
+</body>
+</html>
