@@ -44,6 +44,7 @@
     html.light #examResultCard,
     html.light #glossaryWorkspace > div:first-child,
     html.light #glossaryEmptyState,
+    html.light #saveProgressModal > div,
     html.light #allDoneModal > div {
       background-color: #ffffff !important;
       background-image: none !important;
@@ -63,7 +64,8 @@
     html.light .bg-slate-800\/80,
     html.light .bg-slate-800\/70,
     html.light select#examTopicSelect,
-    html.light select#examCountSelect {
+    html.light select#examCountSelect,
+    html.light textarea#saveCodeInput {
       background-color: #f1f5f9 !important;
       border-color: #cbd5e1 !important;
       color: #0f172a !important;
@@ -122,14 +124,34 @@
       font-family: 'Inter', sans-serif;
       direction: ltr;
       unicode-bidi: isolate;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       background: rgba(59, 130, 246, 0.14);
       color: #60a5fa;
-      padding: 0.05rem 0.45rem;
-      border-radius: 6px;
-      font-size: 0.88em;
+      padding: 0.1rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.85em;
       font-weight: 600;
-      margin: 0 2px;
+      margin: 2px 4px;
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+    #cardContent {
+      line-height: 2.05 !important;
+      letter-spacing: 0.01em;
+    }
+    #cardContent p {
+      margin-bottom: 0.95rem;
+    }
+    #cardContent ul,
+    #cardContent ol {
+      margin-top: 0.5rem;
+      margin-bottom: 0.95rem;
+    }
+    #cardContent li {
+      margin-bottom: 0.6rem;
+      line-height: 2;
     }
     html.light .en-term {
       background: rgba(37, 99, 235, 0.1);
@@ -221,6 +243,11 @@
           <span id="headerProgressText" class="text-emerald-400">0 / 23 خطوة</span>
         </div>
 
+        <button id="openSaveModalBtn" class="px-3 py-1.5 rounded-2xl bg-slate-800/80 hover:bg-blue-950/60 border border-slate-700 hover:border-blue-500/50 text-slate-200 hover:text-blue-300 text-xs font-bold transition flex items-center gap-1.5" title="حفظ أو استعادة تقدمك">
+          <span>💾</span>
+          <span>حفظ التقدم</span>
+        </button>
+
         <button id="resetProgressBtn" class="px-3 py-1.5 rounded-2xl bg-slate-800/80 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 text-xs font-bold transition flex items-center gap-1" title="إعادة ضبط التقدم">
           <span>↺</span>
           <span>تصفير</span>
@@ -305,7 +332,7 @@
               ★ نقطة اختبار
             </span>
           </div>
-          <div id="cardContent" class="text-sm sm:text-base text-slate-200 leading-relaxed space-y-3"></div>
+          <div id="cardContent" class="text-sm sm:text-base text-slate-200 leading-loose space-y-4"></div>
         </article>
 
         <!-- Immediate Checkpoint Questions for THIS Micro-Card -->
@@ -433,66 +460,62 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
-        <div id="examAvailableHint" class="text-xs font-bold text-slate-400">متاح أكثر من 70 سؤالاً من بنك المقرر</div>
-        <button id="startStandaloneExamBtn" class="px-7 py-3.5 rounded-xl bg-gradient-to-l from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+        <span id="examAvailableHint" class="text-xs font-bold text-slate-400">متاح في هذا النطاق: 72 سؤالاً جاهزاً للاختبار</span>
+        <button id="startStandaloneExamBtn" class="px-6 py-3 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
           <span>🚀</span>
           <span>ابدأ الاختبار الآن</span>
         </button>
       </div>
     </div>
 
-    <!-- Active Exam Runner -->
+    <!-- Active Exam Screen -->
     <div id="examActiveCard" class="hidden space-y-5">
-      <!-- Top Live Stats Bar -->
       <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
         <div class="flex items-center gap-2.5">
           <span id="examQCounter" class="px-3 py-1 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 text-xs font-extrabold">سؤال 1 من 20</span>
-          <span id="examStarBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold">★ بنك 2025</span>
+          <span id="examTopicTag" class="text-xs font-bold text-slate-400"></span>
+          <span id="examStarBadge" class="hidden px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[11px] font-bold">⭐ بنك 2025</span>
         </div>
-
-        <div class="flex items-center gap-3">
-          <div class="text-xs font-extrabold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-xl">
+        <div class="flex items-center gap-2">
+          <div class="px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-extrabold text-emerald-400">
             الدرجة: <span id="examScoreLive">0</span> / <span id="examAnsweredLive">0</span>
           </div>
-          <button id="quitExamBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-xs font-bold text-slate-300 hover:text-rose-300 transition">
+          <button id="quitExamBtn" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-xs font-bold text-slate-300 hover:text-rose-300 transition">
             ✕ إنهاء
           </button>
         </div>
       </div>
 
-      <!-- Question Card -->
       <div id="examQuestionContainer" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl"></div>
 
-      <!-- Exam Bottom Navigation -->
-      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-lg">
-        <button id="examPrevBtn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-extrabold text-slate-200 transition">
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-lg">
+        <button id="examPrevBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-extrabold text-slate-200 transition">
           → السابق
         </button>
-        <span id="examTopicTag" class="text-xs text-slate-400 font-bold hidden sm:inline">بنك الأسئلة</span>
         <button id="examNextBtn" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-extrabold text-white transition shadow">
           التالي ←
         </button>
       </div>
     </div>
 
-    <!-- Exam Summary Result Screen -->
-    <div id="examResultCard" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-6 sm:p-8 text-center shadow-xl">
+    <!-- Exam Results Screen -->
+    <div id="examResultCard" class="hidden bg-gradient-to-b from-[#131b2e] to-[#111827] border border-slate-800 rounded-2xl p-6 sm:p-8 text-center shadow-xl">
       <div id="examResultEmoji" class="text-5xl mb-3">🏆</div>
-      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1">انتهى الاختبار السريع!</h3>
-      <p id="examResultMsg" class="text-sm text-slate-400 mb-6">نتيجتك في هذه الجلسة المستقلة</p>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1">انتهى الاختبار!</h3>
+      <p id="examResultMsg" class="text-sm text-slate-300 mb-6">نتيجتك النهائية في هذه الجلسة</p>
 
       <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
         <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
-          <div id="resFinalScore" class="text-xl font-en font-extrabold text-emerald-400">0/0</div>
+          <div id="resFinalScore" class="font-en text-xl font-extrabold text-emerald-400">0/20</div>
           <div class="text-[11px] text-slate-400 mt-1">الإجابات الصحيحة</div>
         </div>
         <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
-          <div id="resFinalPct" class="text-xl font-en font-extrabold text-blue-400">0%</div>
+          <div id="resFinalPct" class="font-en text-xl font-extrabold text-blue-400">0%</div>
           <div class="text-[11px] text-slate-400 mt-1">النسبة المئوية</div>
         </div>
         <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
-          <div id="resFinalWrong" class="text-xl font-en font-extrabold text-rose-400">0</div>
+          <div id="resFinalWrong" class="font-en text-xl font-extrabold text-rose-400">0</div>
           <div class="text-[11px] text-slate-400 mt-1">الأخطاء</div>
         </div>
       </div>
@@ -502,11 +525,88 @@
           🔄 اختبار جديد بأسئلة عشوائية
         </button>
         <button id="backToExamSetupBtn" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200 transition">
-          تغيير الإعدادات
+          تغيير الموضوع أو العدد
         </button>
       </div>
     </div>
   </section>
+
+  <!-- Save / Restore Progress Modal -->
+  <div id="saveProgressModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#111827] border border-slate-700 rounded-2xl p-5 sm:p-6 max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">💾</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">إدارة حفظ التقدم والدرجات</h3>
+        </div>
+        <button id="closeSaveModalBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold">✕</button>
+      </div>
+
+      <!-- Two Main Options -->
+      <div class="grid sm:grid-cols-2 gap-3 mb-4">
+        <button id="btnNewSaveMode" class="p-4 rounded-xl border border-blue-500/50 bg-blue-600/15 hover:bg-blue-600/25 text-right transition flex flex-col gap-1">
+          <div class="flex items-center gap-2 font-extrabold text-sm text-blue-400">
+            <span>📤</span>
+            <span>1. حفظ جديد</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">استخرج كود أو ملف لحفظ خطواتك وإجاباتك الحالية.</p>
+        </button>
+
+        <button id="btnOldSaveMode" class="p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-emerald-500/50 hover:bg-emerald-600/10 text-right transition flex flex-col gap-1">
+          <div class="flex items-center gap-2 font-extrabold text-sm text-emerald-400">
+            <span>📥</span>
+            <span>2. لدي حفظ قديم</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">استعد تقدمك السابق عبر لصق الكود أو رفع ملف الحفظ.</p>
+        </button>
+      </div>
+
+      <!-- Dynamic Workspace Inside Modal -->
+      <div id="saveActionArea" class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 mb-4">
+        <label id="saveAreaLabel" class="block text-xs font-bold text-slate-300 mb-2">كود الحفظ الجديد الخاص بك:</label>
+        <textarea id="saveCodeInput" rows="3" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs font-en text-slate-200 outline-none focus:border-blue-500 resize-none" placeholder="سيظهر كود الحفظ هنا..."></textarea>
+
+        <!-- New Save Action Buttons -->
+        <div id="newSaveControls" class="flex flex-wrap items-center gap-2 mt-3">
+          <button id="copySaveCodeBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold text-white transition flex items-center justify-center gap-1.5">
+            <span>📋</span>
+            <span>نسخ كود الحفظ</span>
+          </button>
+          <button id="downloadSaveFileBtn" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition flex items-center justify-center gap-1.5">
+            <span>⬇️</span>
+            <span>تنزيل كملف</span>
+          </button>
+        </div>
+
+        <!-- Old Save Action Buttons -->
+        <div id="oldSaveControls" class="hidden flex-wrap items-center gap-2 mt-3">
+          <button id="applyOldSaveBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white transition flex items-center justify-center gap-1.5">
+            <span>✅</span>
+            <span>استعادة التقدم الآن</span>
+          </button>
+          <label class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer flex items-center justify-center gap-1.5">
+            <span>📂</span>
+            <span>رفع ملف</span>
+            <input id="uploadSaveFileInput" type="file" accept=".txt,.json" class="hidden" />
+          </label>
+        </div>
+
+        <div id="saveFeedbackMsg" class="hidden mt-2.5 text-xs font-bold px-3 py-2 rounded-lg"></div>
+      </div>
+
+      <!-- How To Use Explanation -->
+      <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5">
+        <div class="font-extrabold text-amber-400 flex items-center gap-1.5">
+          <span>💡</span>
+          <span>طريقة الاستخدام:</span>
+        </div>
+        <ul class="list-disc pr-5 space-y-1 text-slate-400 leading-relaxed">
+          <li><strong>للحفظ ونقل تقدمك لجهاز آخر:</strong> اختر <span class="text-slate-200 font-bold">«حفظ جديد»</span> ثم اضغط على <span class="text-blue-400 font-bold">نسخ كود الحفظ</span> (أو نزّله كملف) واحفظه في ملاحظاتك أو أرسله لنفسك.</li>
+          <li><strong>لاسترجاع تقدمك:</strong> افتح المنصة من أي متصفح أو جوال، اختر <span class="text-slate-200 font-bold">«لدي حفظ قديم»</span>، الصق الكود في المربع أو ارفع الملف، ثم اضغط <span class="text-emerald-400 font-bold">استعادة التقدم الآن</span>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
   <!-- Completion Modal when finishing all 23 micro-cards -->
   <div id="allDoneModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -2271,6 +2371,150 @@
       saveState();
       renderCurrentView();
     };
+
+    // =========================================================================
+    // SAVE & RESTORE PROGRESS MODAL LOGIC
+    // =========================================================================
+    const saveModal = document.getElementById('saveProgressModal');
+    const saveCodeInput = document.getElementById('saveCodeInput');
+    const saveFeedbackMsg = document.getElementById('saveFeedbackMsg');
+    const newSaveControls = document.getElementById('newSaveControls');
+    const oldSaveControls = document.getElementById('oldSaveControls');
+    const saveAreaLabel = document.getElementById('saveAreaLabel');
+    const btnNewSaveMode = document.getElementById('btnNewSaveMode');
+    const btnOldSaveMode = document.getElementById('btnOldSaveMode');
+
+    function encodeSavePayload() {
+      const payload = {
+        v: 1,
+        lessonIdx: state.lessonIdx,
+        cardIdx: state.cardIdx,
+        answers: state.answers
+      };
+      return 'TU170-' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+
+    function showSaveFeedback(text, isSuccess) {
+      saveFeedbackMsg.textContent = text;
+      saveFeedbackMsg.className = `mt-2.5 text-xs font-bold px-3 py-2 rounded-lg ${
+        isSuccess
+          ? 'bg-emerald-950/60 border border-emerald-500/40 text-emerald-300'
+          : 'bg-rose-950/60 border border-rose-500/40 text-rose-300'
+      }`;
+      saveFeedbackMsg.classList.remove('hidden');
+    }
+
+    function setSaveModalMode(mode) {
+      saveFeedbackMsg.classList.add('hidden');
+      if (mode === 'new') {
+        btnNewSaveMode.className = 'p-4 rounded-xl border border-blue-500 bg-blue-600/15 text-right transition flex flex-col gap-1';
+        btnOldSaveMode.className = 'p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-emerald-500/50 text-right transition flex flex-col gap-1';
+        saveAreaLabel.textContent = 'كود الحفظ الجديد الخاص بك (انسخه أو نزّله كملف):';
+        saveCodeInput.readOnly = true;
+        saveCodeInput.value = encodeSavePayload();
+        newSaveControls.classList.remove('hidden');
+        newSaveControls.classList.add('flex');
+        oldSaveControls.classList.add('hidden');
+        oldSaveControls.classList.remove('flex');
+      } else {
+        btnOldSaveMode.className = 'p-4 rounded-xl border border-emerald-500 bg-emerald-600/15 text-right transition flex flex-col gap-1';
+        btnNewSaveMode.className = 'p-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:border-blue-500/50 text-right transition flex flex-col gap-1';
+        saveAreaLabel.textContent = 'الصق كود الحفظ القديم هنا أو ارفع ملف الحفظ:';
+        saveCodeInput.readOnly = false;
+        saveCodeInput.value = '';
+        saveCodeInput.placeholder = 'الصق الكود الذي يبدأ بـ TU170-... هنا';
+        oldSaveControls.classList.remove('hidden');
+        oldSaveControls.classList.add('flex');
+        newSaveControls.classList.add('hidden');
+        newSaveControls.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('openSaveModalBtn').onclick = () => {
+      setSaveModalMode('new');
+      saveModal.classList.remove('hidden');
+      saveModal.classList.add('flex');
+    };
+    document.getElementById('closeSaveModalBtn').onclick = () => {
+      saveModal.classList.add('hidden');
+      saveModal.classList.remove('flex');
+    };
+    saveModal.onclick = (e) => {
+      if (e.target === saveModal) {
+        saveModal.classList.add('hidden');
+        saveModal.classList.remove('flex');
+      }
+    };
+
+    btnNewSaveMode.onclick = () => setSaveModalMode('new');
+    btnOldSaveMode.onclick = () => setSaveModalMode('old');
+
+    document.getElementById('copySaveCodeBtn').onclick = () => {
+      saveCodeInput.select();
+      saveCodeInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showSaveFeedback('✅ تم نسخ كود الحفظ بنجاح! يمكنك لصقه في ملاحظاتك أو إرساله لجهازك الآخر.', true);
+      } catch (err) {
+        showSaveFeedback('⚠️ تعذر النسخ التلقائي، حدد النص يدوياً وانسخه.', false);
+      }
+    };
+
+    document.getElementById('downloadSaveFileBtn').onclick = () => {
+      const blob = new Blob([encodeSavePayload()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TU170_Progress_${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showSaveFeedback('✅ تم تنزيل ملف الحفظ على جهازك بنجاح.', true);
+    };
+
+    function restoreFromCodeString(rawStr) {
+      const trimmed = (rawStr || '').trim();
+      if (!trimmed) {
+        showSaveFeedback('⚠️ الرجاء لصق كود الحفظ أو اختيار ملف أولاً.', false);
+        return;
+      }
+      try {
+        const cleanB64 = trimmed.startsWith('TU170-') ? trimmed.slice(6) : trimmed;
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(cleanB64))));
+        if (!decoded || typeof decoded.answers !== 'object') {
+          throw new Error('Invalid structure');
+        }
+        state.lessonIdx = Number.isInteger(decoded.lessonIdx) ? decoded.lessonIdx : 0;
+        state.cardIdx = Number.isInteger(decoded.cardIdx) ? decoded.cardIdx : 0;
+        state.answers = decoded.answers;
+        saveState();
+        switchTab('lessons');
+        showSaveFeedback('✅ تمت استعادة تقدمك ودرجاتك بنجاح!', true);
+        setTimeout(() => {
+          saveModal.classList.add('hidden');
+          saveModal.classList.remove('flex');
+        }, 1100);
+      } catch (e) {
+        showSaveFeedback('❌ كود الحفظ غير صالح أو ناقص، تأكد من نسخه بالكامل.', false);
+      }
+    }
+
+    document.getElementById('applyOldSaveBtn').onclick = () => {
+      restoreFromCodeString(saveCodeInput.value);
+    };
+
+    document.getElementById('uploadSaveFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        saveCodeInput.value = ev.target.result;
+        restoreFromCodeString(ev.target.result);
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
 
     // Glossary Search & Memory Mode
     const searchInput = document.getElementById('glossarySearchInput');
