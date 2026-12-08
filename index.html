@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>منصة TU170 / GT101 التفاعلية - دروس مبسطة واختبارات</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -312,11 +313,38 @@
 
   <script>
     // =========================================================================
-    // GOOGLE TRANSLATE REAL TTS AUDIO ENGINE (MP3 STREAM + FALLBACK)
+    // RELIABLE GITHUB PAGES & BROWSER HIGH-QUALITY TTS AUDIO ENGINE
     // =========================================================================
     const ACCENT_STORAGE_KEY = 'tu170_google_tts_accent';
     let currentGoogleAccent = localStorage.getItem(ACCENT_STORAGE_KEY) || 'en-US';
     let currentAudioPlayer = null;
+    let cachedVoices = [];
+
+    function loadBrowserVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    loadBrowserVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadBrowserVoices;
+    }
+
+    function pickBestNaturalVoice(langPref) {
+      if (!cachedVoices.length) loadBrowserVoices();
+      const targetLang = langPref.toLowerCase();
+      const langVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(targetLang.slice(0, 2)));
+      const exactLangVoices = langVoices.filter(v => v.lang.toLowerCase() === targetLang);
+      const pool = exactLangVoices.length ? exactLangVoices : langVoices;
+
+      // Prioritize high-quality Neural / Natural / Google / Apple voices
+      const priorityKeywords = ['natural', 'online', 'google', 'aria', 'jenny', 'guy', 'libby', 'ryan', 'samantha', 'daniel', 'enhanced', 'premium'];
+      for (const kw of priorityKeywords) {
+        const found = pool.find(v => v.name.toLowerCase().includes(kw));
+        if (found) return found;
+      }
+      return pool[0] || cachedVoices[0] || null;
+    }
 
     const voiceSelectEl = document.getElementById('voiceSelect');
     if (voiceSelectEl) {
@@ -324,7 +352,7 @@
       voiceSelectEl.addEventListener('change', (e) => {
         currentGoogleAccent = e.target.value;
         localStorage.setItem(ACCENT_STORAGE_KEY, currentGoogleAccent);
-        speakEnglish('Google Translate voice activated.', voiceSelectEl, 1.0);
+        speakEnglish('Voice accent updated.', voiceSelectEl, 1.0);
       });
     }
 
@@ -353,8 +381,11 @@
       }
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(cleaned);
+      const bestVoice = pickBestNaturalVoice(currentGoogleAccent);
+      if (bestVoice) utter.voice = bestVoice;
       utter.lang = currentGoogleAccent;
       utter.rate = rate;
+      utter.pitch = 1.0;
       utter.onend = onDone;
       utter.onerror = onDone;
       window.speechSynthesis.speak(utter);
@@ -362,6 +393,7 @@
 
     function speakEnglish(rawText, triggerEl = null, rate = 1.0) {
       const cleaned = String(rawText)
+        .replace(/🔊/g, '')
         .replace(/_{2,}/g, ' blank ')
         .replace(/\bvs\b\.?/gi, ' versus ')
         .replace(/\be\.g\./gi, ' for example ')
@@ -396,20 +428,29 @@
           return;
         }
         const chunkText = chunks[chunkIndex++];
-        const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tlParam)}&q=${encodeURIComponent(chunkText)}`;
-        const audio = new Audio(url);
+        const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(tlParam)}&q=${encodeURIComponent(chunkText)}`;
+        const audio = new Audio();
+        audio.referrerPolicy = 'no-referrer';
+        audio.src = url;
         audio.playbackRate = rate;
         currentAudioPlayer = audio;
 
+        let fellBack = false;
+        const triggerFallback = () => {
+          if (fellBack) return;
+          fellBack = true;
+          fallbackBrowserTTS(cleaned, rate, clearHighlight);
+        };
+
         audio.onended = () => {
-          playNextChunk();
+          if (!fellBack) playNextChunk();
         };
-        audio.onerror = () => {
-          fallbackBrowserTTS(cleaned, rate, clearHighlight);
-        };
-        audio.play().catch(() => {
-          fallbackBrowserTTS(cleaned, rate, clearHighlight);
-        });
+        audio.onerror = triggerFallback;
+
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(triggerFallback);
+        }
       }
 
       playNextChunk();
