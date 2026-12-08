@@ -38,6 +38,12 @@
     html.light section,
     html.light #microCardBox,
     html.light #checkpointBox,
+    html.light #examSetupCard,
+    html.light #examActiveCard > div,
+    html.light #examQuestionContainer,
+    html.light #examResultCard,
+    html.light #glossaryWorkspace > div:first-child,
+    html.light #glossaryEmptyState,
     html.light #allDoneModal > div {
       background-color: #ffffff !important;
       background-image: none !important;
@@ -49,24 +55,28 @@
     html.light .bg-slate-900,
     html.light .bg-slate-900\/90,
     html.light .bg-slate-900\/80,
+    html.light .bg-slate-950\/90,
     html.light .bg-slate-950\/60,
     html.light .bg-slate-950\/40,
-    html.light .bg-slate-950\/80 {
-      background-color: #f8fafc !important;
-      border-color: #cbd5e1 !important;
-    }
+    html.light .bg-slate-950\/80,
     html.light .bg-slate-800,
     html.light .bg-slate-800\/80,
-    html.light .bg-slate-800\/70 {
-      background-color: #e2e8f0 !important;
-      border-color: #cbd5e1 !important;
-      color: #1e293b !important;
-    }
-    html.light .bg-slate-900\/90,
-    html.light .bg-slate-900\/40 {
-      background-color: #f8fafc !important;
+    html.light .bg-slate-800\/70,
+    html.light select#examTopicSelect,
+    html.light select#examCountSelect {
+      background-color: #f1f5f9 !important;
       border-color: #cbd5e1 !important;
       color: #0f172a !important;
+    }
+    html.light select#voiceSelect option {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    html.light #quitExamBtn:hover,
+    html.light #resetProgressBtn:hover {
+      background-color: #ffe4e6 !important;
+      border-color: #fda4af !important;
+      color: #be123c !important;
     }
     html.light .bg-emerald-950\/60,
     html.light .bg-emerald-950\/35 {
@@ -100,7 +110,11 @@
     }
     html.light #navLessonsTab.bg-blue-600,
     html.light #navGlossaryTab.bg-blue-600,
+    html.light #navExamTab.bg-blue-600,
     html.light #nextStepBtn,
+    html.light #startStandaloneExamBtn,
+    html.light #examNextBtn,
+    html.light #retakeNewExamBtn,
     html.light #lessonNavList button.bg-blue-600 {
       color: #ffffff !important;
     }
@@ -164,56 +178,66 @@
 
   <!-- Top Navbar -->
   <header class="sticky top-0 z-30 bg-[#111827]/95 dark:bg-[#111827]/95 light:bg-white/95 backdrop-blur border-b border-slate-800 dark:border-slate-800 light:border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-800/80 text-slate-200 hover:bg-slate-700" aria-label="القائمة">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-en font-bold px-3 py-1.5 rounded-xl text-sm shadow-lg shadow-blue-500/20">
-          TU170 / GT101
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+      <!-- Row 1: Brand on Right + Navigation Tabs Pill on Left -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Right: Brand & Title -->
+        <div class="flex items-center gap-3">
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-800/80 text-slate-200 hover:bg-slate-700" aria-label="القائمة">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-en font-bold px-3.5 py-1.5 rounded-2xl text-sm shadow-lg shadow-blue-500/20">
+            TU170 / GT101
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">منصة الدروس والاختبارات التفاعلية</h1>
+            <p class="text-xs text-slate-400">ملخص المحاضرات الـ 6 + المراجعة النهائية + قاموس المصطلحات</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold leading-tight">منصة الدروس والاختبارات التفاعلية</h1>
-          <p class="text-xs text-slate-400 hidden sm:block">ملخص المحاضرات الـ 6 + المراجعة النهائية + قاموس المصطلحات</p>
+
+        <!-- Left: 3 Main Navigation Tabs inside sleek capsule -->
+        <div class="w-full md:w-auto flex items-center bg-slate-900/90 border border-slate-700/80 p-1 rounded-2xl">
+          <button id="navLessonsTab" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-2 whitespace-nowrap">
+            <span>📚</span>
+            <span>الدروس والاختبارات</span>
+          </button>
+          <button id="navExamTab" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-2 whitespace-nowrap">
+            <span>📝</span>
+            <span>اختبار سريع</span>
+          </button>
+          <button id="navGlossaryTab" class="flex-1 md:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-2 whitespace-nowrap">
+            <span>📖</span>
+            <span>قاموس المصطلحات</span>
+            <span class="text-[10px] font-en bg-slate-800 text-blue-300 px-1.5 py-0.5 rounded-md">+75</span>
+          </button>
         </div>
       </div>
 
-      <!-- Mode Switcher: Lessons vs Glossary -->
-      <div class="order-3 sm:order-2 w-full sm:w-auto flex items-center bg-slate-900/90 border border-slate-700/80 p-1 rounded-xl">
-        <button id="navLessonsTab" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-1.5">
-          <span>📚</span>
-          <span>الدروس والاختبارات</span>
-        </button>
-        <button id="navGlossaryTab" class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
-          <span>📖</span>
-          <span>قاموس المصطلحات</span>
-          <span class="text-[10px] font-en bg-slate-800 text-blue-300 px-1.5 py-0.5 rounded-md">75+</span>
-        </button>
-      </div>
-
-      <div class="order-2 sm:order-3 flex items-center gap-2 sm:gap-3">
+      <!-- Row 2: Secondary Controls Aligned Left -->
+      <div class="flex flex-wrap items-center justify-end gap-2">
         <!-- Overall Progress Pill -->
-        <div class="hidden xl:flex items-center gap-2 bg-slate-800/70 border border-slate-700/70 px-3 py-1.5 rounded-xl text-xs font-bold">
+        <div class="flex items-center gap-2 bg-slate-800/70 border border-slate-700/70 px-3 py-1.5 rounded-2xl text-xs font-bold">
           <span class="text-slate-400">تقدمك الكلي:</span>
           <span id="headerProgressText" class="text-emerald-400">0 / 23 خطوة</span>
         </div>
 
-        <button id="resetProgressBtn" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/80 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 text-xs font-bold transition" title="إعادة ضبط التقدم">
-          <span>↺ تصفير</span>
+        <button id="resetProgressBtn" class="px-3 py-1.5 rounded-2xl bg-slate-800/80 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 text-xs font-bold transition flex items-center gap-1" title="إعادة ضبط التقدم">
+          <span>↺</span>
+          <span>تصفير</span>
         </button>
 
-        <!-- Accent Selector Pill for Google Translate TTS -->
-        <div class="flex items-center bg-slate-800/80 border border-slate-700 rounded-xl px-2 py-1 gap-1" title="اختر لكنة صوت ترجمة قوقل">
+        <!-- Google TTS Accent Selector Pill -->
+        <div class="flex items-center bg-slate-800/80 border border-slate-700 rounded-2xl px-2.5 py-1.5 gap-1.5" title="اختر لكنة صوت ترجمة قوقل">
           <span class="text-xs">🔊</span>
-          <select id="voiceSelect" class="bg-transparent text-slate-200 text-[11px] font-en font-semibold outline-none cursor-pointer">
-            <option value="en-US" class="bg-slate-900">Google US 🇺🇸</option>
-            <option value="en-GB" class="bg-slate-900">Google UK 🇬🇧</option>
+          <select id="voiceSelect" class="bg-transparent text-slate-200 text-xs font-en font-semibold outline-none cursor-pointer">
+            <option value="en-US" class="bg-slate-900">Google US us</option>
+            <option value="en-GB" class="bg-slate-900">Google UK gb</option>
           </select>
         </div>
 
-        <button id="themeToggleBtn" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+        <button id="themeToggleBtn" class="px-3 py-1.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
           <span id="themeIcon">☀️</span>
-          <span id="themeLabel" class="hidden sm:inline">فاتح</span>
+          <span id="themeLabel">فاتح</span>
         </button>
       </div>
     </div>
@@ -363,6 +387,124 @@
       <div class="text-3xl mb-2">🔎</div>
       <p class="text-base font-bold text-slate-200">لم يتم العثور على مصطلح مطابق لبحثك</p>
       <p class="text-xs text-slate-400 mt-1">جرّب البحث بكلمة أخرى أو اختر «جميع المحاضرات»</p>
+    </div>
+  </section>
+
+  <!-- Standalone Quick Exam Workspace (قسم الاختبار السريع المستقل) -->
+  <section id="examWorkspace" class="hidden max-w-4xl w-full mx-auto flex-1 p-4 sm:p-6 lg:p-8">
+    <!-- Setup Screen -->
+    <div id="examSetupCard" class="bg-gradient-to-b from-[#131b2e] to-[#111827] border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">وضع الاختبار المستقل</span>
+            <span class="text-xs text-slate-400">لا يؤثر على تقدمك في الدروس</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">اختبر نفسك مباشرة من بنك أسئلة TU170</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">اختر موضوع الاختبار وعدد الأسئلة، وستظهر لك النتيجة والشرح بالعربي فوراً بعد كل سؤال.</p>
+        </div>
+        <div class="text-4xl">🎯</div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-2">اختر نطاق الأسئلة:</label>
+          <select id="examTopicSelect" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl p-3 text-sm font-bold text-white outline-none focus:border-blue-500">
+            <option value="all">جميع مواضيع المقرر (شامل)</option>
+            <option value="star2025">⭐ أسئلة بنك 2025 المميزة فقط</option>
+            <option value="lesson1">الدرس 1: العتاد وأساسيات الحاسب</option>
+            <option value="lesson2">الدرس 2: الذاكرة، المستشعرات، والإنترنت</option>
+            <option value="lesson3">الدرس 3: التفكير الناقد، بلوم، والاستعداد</option>
+            <option value="lesson4">الدرس 4: البرمجيات وأنظمة التشغيل</option>
+            <option value="lesson5">الدرس 5: الشبكات وأمن المعلومات</option>
+            <option value="lesson6">الدرس 6: إدارة الأولويات وتدوين الملاحظات</option>
+            <option value="lesson7">الدرس 7: الأرقام وأفخاخ الصح والخطأ</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-2">عدد أسئلة الجلسة:</label>
+          <select id="examCountSelect" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl p-3 text-sm font-bold text-white outline-none focus:border-blue-500">
+            <option value="10">10 أسئلة (اختبار سريع)</option>
+            <option value="20" selected>20 سؤالاً (اختبار متوسط)</option>
+            <option value="35">35 سؤالاً (محاكاة اختبار نصفي)</option>
+            <option value="999">جميع الأسئلة المتاحة في النطاق</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+        <div id="examAvailableHint" class="text-xs font-bold text-slate-400">متاح أكثر من 70 سؤالاً من بنك المقرر</div>
+        <button id="startStandaloneExamBtn" class="px-7 py-3.5 rounded-xl bg-gradient-to-l from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+          <span>🚀</span>
+          <span>ابدأ الاختبار الآن</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Exam Runner -->
+    <div id="examActiveCard" class="hidden space-y-5">
+      <!-- Top Live Stats Bar -->
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
+        <div class="flex items-center gap-2.5">
+          <span id="examQCounter" class="px-3 py-1 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 text-xs font-extrabold">سؤال 1 من 20</span>
+          <span id="examStarBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold">★ بنك 2025</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-xs font-extrabold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-xl">
+            الدرجة: <span id="examScoreLive">0</span> / <span id="examAnsweredLive">0</span>
+          </div>
+          <button id="quitExamBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-xs font-bold text-slate-300 hover:text-rose-300 transition">
+            ✕ إنهاء
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="examQuestionContainer" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl"></div>
+
+      <!-- Exam Bottom Navigation -->
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-lg">
+        <button id="examPrevBtn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-extrabold text-slate-200 transition">
+          → السابق
+        </button>
+        <span id="examTopicTag" class="text-xs text-slate-400 font-bold hidden sm:inline">بنك الأسئلة</span>
+        <button id="examNextBtn" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-extrabold text-white transition shadow">
+          التالي ←
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Summary Result Screen -->
+    <div id="examResultCard" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-6 sm:p-8 text-center shadow-xl">
+      <div id="examResultEmoji" class="text-5xl mb-3">🏆</div>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-1">انتهى الاختبار السريع!</h3>
+      <p id="examResultMsg" class="text-sm text-slate-400 mb-6">نتيجتك في هذه الجلسة المستقلة</p>
+
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+        <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+          <div id="resFinalScore" class="text-xl font-en font-extrabold text-emerald-400">0/0</div>
+          <div class="text-[11px] text-slate-400 mt-1">الإجابات الصحيحة</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+          <div id="resFinalPct" class="text-xl font-en font-extrabold text-blue-400">0%</div>
+          <div class="text-[11px] text-slate-400 mt-1">النسبة المئوية</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl">
+          <div id="resFinalWrong" class="text-xl font-en font-extrabold text-rose-400">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">الأخطاء</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="retakeNewExamBtn" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-extrabold text-white transition shadow">
+          🔄 اختبار جديد بأسئلة عشوائية
+        </button>
+        <button id="backToExamSetupBtn" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200 transition">
+          تغيير الإعدادات
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1338,6 +1480,280 @@
     ];
 
     // =========================================================================
+    // EXTRA STUDY GUIDE & 2025 EXAM BANK QUESTIONS (STANDALONE PRACTICE)
+    // =========================================================================
+    const EXTRA_BANK_QUESTIONS = [
+      { topic: 'lesson1', star: true, q: 'What is the primary role of the CPU in a computer?', options: ['To display graphics on the screen', 'To store files and documents', 'To interpret and process all commands from software applications', 'To supply power to the computer'], answer: 2, explanation: 'الدور الأساسي للمعالج (CPU) هو تفسير وتنفيذ جميع الأوامر الصادرة من البرامج والتطبيقات.' },
+      { topic: 'lesson1', star: false, q: 'Which of the following affects CPU performance?', options: ['Internet connection', 'Sensor quality', 'Number of cores', 'Screen resolution'], answer: 2, explanation: 'يتأثر أداء المعالج بشكل مباشر بعدد الأنوية (Number of cores) وسرعة المعالجة.' },
+      { topic: 'lesson1', star: false, q: 'A microphone is an example of:', options: ['Image capturing device', 'Scanning device', 'Pointing device', 'Audio input device'], answer: 3, explanation: 'الميكروفون (Microphone) هو وحدة إدخال صوتية (Audio input device).' },
+      { topic: 'lesson1', star: false, q: 'The device that looks like a pen and is used to draw on the iPad screen is:', options: ['Stylus', 'Virtual Keyboard', 'Keyboard', 'Microphone'], answer: 0, explanation: 'القلم الرقمي (Stylus) هو الأداة الشبيهة بالقلم المستخدمة للرسم والكتابة على الشاشات اللمسية.' },
+      { topic: 'lesson1', star: true, q: 'One of the following is NOT a feature of an embedded computer:', options: ['Often used in businesses that manage large amounts of data', 'A specially designed computer chip that resides in another device', 'Typically does not receive input from the user', 'A self-contained computer device with its own programming'], answer: 0, explanation: 'الحواسيب التي تُستخدم في الشركات لإدارة كميات ضخمة من البيانات هي Mainframes وليست Embedded computers.' },
+      { topic: 'lesson1', star: true, q: 'A ______ is a portable computer that has a keyboard, monitor, and other devices integrated into a single compact case.', options: ['Desktop', 'Laptop', 'Portable book', 'Server'], answer: 1, explanation: 'الحاسوب المحمول (Laptop) يدمج الشاشة ولوحة المفاتيح والمكونات في هيكل واحد مدمج.' },
+      { topic: 'lesson2', star: false, q: 'Internal Hard Disks are:', options: ['Removable', 'Located outside the system unit', 'Faster than external hard disks', 'Connected to a USB port on the system unit'], answer: 2, explanation: 'القرص الصلب الداخلي (Internal Hard Disk) أسرع من الخارجي ومثبت داخل صندوق النظام.' },
+      { topic: 'lesson2', star: true, q: 'A program must be loaded into RAM before it can run.', options: ['True', 'False'], answer: 0, explanation: 'إجابة صحيحة (True): يجب تحميل أي برنامج في الذاكرة العشوائية (RAM) ليتمكن المعالج من تشغيله.' },
+      { topic: 'lesson2', star: false, q: 'Which sensor in a phone is used by compass apps?', options: ['Thermometer sensor', 'Pedometer sensor', 'Fingerprint sensor', 'Magnetometer sensor'], answer: 3, explanation: 'مستشعر قياس المغناطيسية (Magnetometer) يُستخدم في تطبيقات البوصلة لتحديد الاتجاهات.' },
+      { topic: 'lesson2', star: false, q: 'Which of the following is NOT a feature of a Chromebook laptop?', options: ['Stores documents and apps in the cloud', 'Can convert into a tablet-like device', 'Uses the Google Chrome OS', 'Designed to always be connected to the Internet'], answer: 1, explanation: 'التحول إلى جهاز لوحي هي ميزة حواسيب 2-in-1 PC وليست ميزة Chromebook.' },
+      { topic: 'lesson2', star: false, q: 'What is a characteristic of unshielded twisted-pair (UTP) cables?', options: ['They use glass fibers for transmission', 'They do not include copper wires', 'They are made of a single copper wire surrounded by plastic', 'They consist of twisted copper wires surrounded by a plastic sheath'], answer: 3, explanation: 'تتكون كيابل UTP من أسلاك نحاسية مجدولة حول بعضها ومحاطة بغلاف بلاستيكي.' },
+      { topic: 'lesson2', star: false, q: 'In a wireless network, when is a cable still required?', options: ['When devices are close to each other', 'When using mobile hotspots', 'To connect laptops to the Wi-Fi', 'To connect the wireless router to the network'], answer: 3, explanation: 'رغم أن الأجهزة تتصل لاسلكياً بالواي فاي، إلا أن الراوتر اللاسلكي نفسه يحتاج إلى كيبل لربطه بالشبكة.' },
+      { topic: 'lesson2', star: false, q: 'The Back End side of cloud computing:', options: ['Is the user-facing side', 'Is accessed through web browsers', 'Contains data centers and server farms globally', 'Is installed on your desktop'], answer: 2, explanation: 'الواجهة الخلفية (Back End) للحوسبة السحابية تضم مراكز البيانات ومزارع الخوادم حول العالم.' },
+      { topic: 'lesson3', star: false, q: 'What is confirmation bias?', options: ['The habit to seek out and favor information that supports our beliefs', 'The tendency to always doubt new information', 'A method for organizing study time', 'A type of memory storage error'], answer: 0, explanation: 'الانحياز التأكيدي (Confirmation bias) هو ميل الشخص للبحث عن المعلومات التي تؤيد معتقداته المسبقة وتفضيلها.' },
+      { topic: 'lesson3', star: true, q: 'Leaving a job because it introduces new technology or responsibilities that you are unfamiliar with is an example of:', options: ['Staying in a new situation without adjusting skills', 'Quitting from the situation', 'Changing and adapting your old skills to better fit new demands', 'Modifying your skills to get by'], answer: 1, explanation: 'ترك الوظيفة أو الانسحاب عند مواجهة تقنيات جديدة يمثل خيار الانسحاب من الموقف (Quitting from the situation).' },
+      { topic: 'lesson3', star: false, q: 'How does starting to study early impact test anxiety?', options: ['It lowers anxiety and builds confidence', 'It has no effect', 'It increases anxiety', 'It decreases performance'], answer: 0, explanation: 'البدء بالمذاكرة مبكراً يقلل من قلق الاختبار (Test anxiety) ويبني الثقة بالنفس.' },
+      { topic: 'lesson4', star: false, q: 'Microsoft Teams is an example of:', options: ['Word Processing software', 'Project and collaborative software', 'Presentation software', 'Spreadsheet software'], answer: 1, explanation: 'يُعد Microsoft Teams مثالاً على برمجيات العمل التعاوني وإدارة المشاريع عن بُعد.' },
+      { topic: 'lesson4', star: false, q: 'In traditional databases, the rows are called:', options: ['Records', 'Queries', 'Tables', 'Fields'], answer: 0, explanation: 'الصفوف (Rows) في قواعد البيانات التقليدية تسمى السجلات (Records)، بينما الأعمدة تسمى الحقول (Fields).' },
+      { topic: 'lesson4', star: true, q: 'Microsoft 365 is an example of commercial application software.', options: ['True', 'False'], answer: 0, explanation: 'إجابة صحيحة (True): حزمة Microsoft 365 هي برمجيات تطبيقية تجارية مملوكة (Commercial / Proprietary).' },
+      { topic: 'lesson5', star: false, q: 'What is the purpose of a backdoor program installed by a Trojan horse?', options: ['To delete all user files immediately', 'To improve the computer speed', 'To allow hackers to access the system remotely', 'To block all network connections'], answer: 2, explanation: 'يثبت حصان طروادة باباً خلفياً (Backdoor) ليسمح للمخترق بالوصول إلى الجهاز والتحكم به عن بُعد.' },
+      { topic: 'lesson5', star: true, q: 'How do computer viruses mainly spread?', options: ['When people open infected files', 'By taking advantage of weak security automatically', 'By spreading automatically over networks without files', 'Through hardware overheating'], answer: 0, explanation: 'تنتشر فيروسات الحاسوب بشكل أساسي عندما يقوم المستخدمون بفتح أو تشغيل ملفات مصابة.' },
+      { topic: 'lesson5', star: false, q: '______ are utility programs that allow users and organizations to block access to selected sites.', options: ['Filters', 'Firewalls', 'Cookies', 'Spiders'], answer: 0, explanation: 'المرشحات (Filters) هي أدوات تتيح للأفراد والمؤسسات حظر الوصول إلى مواقع إلكترونية محددة.' },
+      { topic: 'lesson5', star: true, q: 'Hospitals use 3D printing for:', options: ['Developing inexpensive and stylish prosthetic devices', 'Printing large posters for waiting rooms', 'Printing patient ID cards', 'Replacing X-ray machines'], answer: 0, explanation: 'تستخدم المستشفيات الطباعة ثلاثية الأبعاد (3D printing) لتطوير أطراف صناعية منخفضة التكلفة وعصرية.' },
+      { topic: 'lesson6', star: false, q: 'Which of the following is NOT recommended in your study space?', options: ['Choosing a quiet environment', 'Using the space for multiple activities', 'Creating a message center', 'Organizing files digitally'], answer: 1, explanation: 'لا يُنصح باستخدام مكان المذاكرة لأنشطة متعددة (مثل الأكل أو اللعب) حتى يرتبط المكان بالتركيز فقط.' },
+      { topic: 'lesson6', star: false, q: 'Which of the following is an example of unauthorized assistance during an exam?', options: ['Using an allowed calculator', 'Underlining key points in the question', 'Using cheat sheets', 'Reading instructions carefully'], answer: 2, explanation: 'استخدام أوراق الغش (Cheat sheets) يُعد مخالفة للنزاهة الأكاديمية ومساعدة غير مصرح بها.' },
+      { topic: 'lesson6', star: true, q: 'One of the following is a benefit of note-taking:', options: ['Helps retain and review key points', 'Increases stress during exams', 'Wastes study time', 'Replaces attending lectures'], answer: 0, explanation: 'تدوين الملاحظات يساعد على ترسيخ المعلومات في الذاكرة ومراجعة النقاط الأساسية بسهولة.' }
+    ];
+
+    function buildFullExamPool() {
+      const pool = [];
+      CURRICULUM.forEach(lesson => {
+        lesson.cards.forEach(card => {
+          card.questions.forEach(qObj => {
+            pool.push({
+              topic: lesson.id,
+              topicLabel: `${lesson.badge}: ${lesson.title}`,
+              star: Boolean(card.important),
+              q: qObj.q,
+              options: qObj.options,
+              answer: qObj.answer,
+              explanation: qObj.explanation
+            });
+          });
+        });
+      });
+      const lessonMap = {};
+      CURRICULUM.forEach(l => { lessonMap[l.id] = `${l.badge}: ${l.title}`; });
+      EXTRA_BANK_QUESTIONS.forEach(eq => {
+        pool.push({
+          topic: eq.topic,
+          topicLabel: lessonMap[eq.topic] || 'بنك الأسئلة',
+          star: Boolean(eq.star),
+          q: eq.q,
+          options: eq.options,
+          answer: eq.answer,
+          explanation: eq.explanation
+        });
+      });
+      return pool;
+    }
+
+    let examSession = {
+      questions: [],
+      currentIdx: 0,
+      userAnswers: {}
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateExamSetupHint() {
+      const topicVal = document.getElementById('examTopicSelect').value;
+      const all = buildFullExamPool();
+      const filtered = all.filter(item => {
+        if (topicVal === 'all') return true;
+        if (topicVal === 'star2025') return item.star;
+        return item.topic === topicVal;
+      });
+      document.getElementById('examAvailableHint').textContent = `متاح في هذا النطاق: ${filtered.length} سؤالاً جاهزاً للاختبار`;
+    }
+
+    function startStandaloneExam() {
+      const topicVal = document.getElementById('examTopicSelect').value;
+      const countVal = parseInt(document.getElementById('examCountSelect').value, 10);
+      const all = buildFullExamPool();
+      const filtered = all.filter(item => {
+        if (topicVal === 'all') return true;
+        if (topicVal === 'star2025') return item.star;
+        return item.topic === topicVal;
+      });
+
+      const selected = shuffleArray(filtered).slice(0, Math.min(countVal, filtered.length));
+      examSession = {
+        questions: selected,
+        currentIdx: 0,
+        userAnswers: {}
+      };
+
+      document.getElementById('examSetupCard').classList.add('hidden');
+      document.getElementById('examResultCard').classList.add('hidden');
+      document.getElementById('examActiveCard').classList.remove('hidden');
+      renderStandaloneExamQuestion();
+    }
+
+    function renderStandaloneExamQuestion() {
+      const total = examSession.questions.length;
+      const idx = examSession.currentIdx;
+      const item = examSession.questions[idx];
+      const userAns = examSession.userAnswers[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Live score calculation
+      let answeredCount = 0;
+      let correctCount = 0;
+      Object.entries(examSession.userAnswers).forEach(([qI, ansI]) => {
+        answeredCount++;
+        if (examSession.questions[qI] && examSession.questions[qI].answer === ansI) {
+          correctCount++;
+        }
+      });
+
+      document.getElementById('examQCounter').textContent = `سؤال ${idx + 1} من ${total}`;
+      document.getElementById('examScoreLive').textContent = correctCount;
+      document.getElementById('examAnsweredLive').textContent = answeredCount;
+      document.getElementById('examTopicTag').textContent = item.topicLabel;
+
+      const starBadge = document.getElementById('examStarBadge');
+      if (item.star) starBadge.classList.remove('hidden');
+      else starBadge.classList.add('hidden');
+
+      const container = document.getElementById('examQuestionContainer');
+      container.innerHTML = '';
+
+      // Question Header
+      const qHeader = document.createElement('div');
+      qHeader.dir = 'ltr';
+      qHeader.className = 'flex items-start justify-between gap-3 mb-5';
+      qHeader.innerHTML = `
+        <div class="en-block flex-1 text-base sm:text-lg font-extrabold text-white leading-snug">
+          <span class="text-blue-400 mr-1.5">Q${idx + 1}.</span> ${item.q}
+        </div>
+        <button type="button" dir="rtl" class="speak-btn shrink-0 px-3 py-1.5 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 text-xs font-bold gap-1" title="استمع للسؤال">
+          <span>🔊</span>
+          <span>استمع</span>
+        </button>
+      `;
+      qHeader.querySelector('button').onclick = (e) => speakEnglish(item.q, e.currentTarget, 1.0);
+      container.appendChild(qHeader);
+
+      // Options
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'space-y-2.5';
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('div');
+        btn.dir = 'ltr';
+        let styleClass = 'bg-slate-900/90 border-slate-800 hover:border-blue-500/50 text-slate-200 cursor-pointer';
+        if (userAns !== undefined) {
+          if (optIdx === item.answer) {
+            styleClass = 'bg-emerald-950/60 border-emerald-500 text-emerald-200';
+          } else if (optIdx === userAns) {
+            styleClass = 'bg-rose-950/60 border-rose-500 text-rose-200';
+          } else {
+            styleClass = 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+          }
+        }
+
+        btn.className = `w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-3 transition ${styleClass}`;
+        btn.innerHTML = `
+          <div class="en-block flex-1 flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </div>
+          <button type="button" class="speak-btn p-1.5 rounded-lg bg-slate-800/80 hover:bg-blue-600/30 text-slate-300 text-xs shrink-0" title="استمع للخيار">🔊</button>
+        `;
+
+        btn.querySelector('button').onclick = (e) => {
+          e.stopPropagation();
+          speakEnglish(optText, e.currentTarget, 1.0);
+        };
+
+        btn.onclick = () => {
+          examSession.userAnswers[idx] = optIdx;
+          renderStandaloneExamQuestion();
+        };
+
+        optsWrap.appendChild(btn);
+      });
+      container.appendChild(optsWrap);
+
+      // Arabic Explanation after answering
+      if (userAns !== undefined) {
+        const isCorrect = userAns === item.answer;
+        const expBox = document.createElement('div');
+        expBox.className = `mt-4 p-4 rounded-xl border text-xs sm:text-sm leading-relaxed ${
+          isCorrect
+            ? 'bg-emerald-950/35 border-emerald-500/40 text-emerald-200'
+            : 'bg-rose-950/35 border-rose-500/40 text-rose-200'
+        }`;
+        expBox.innerHTML = `
+          <div class="font-extrabold mb-1">${isCorrect ? '✅ إجابة صحيحة!' : `❌ إجابة خاطئة — الصحيح (${letters[item.answer]})`}</div>
+          <div class="text-slate-200">${item.explanation}</div>
+        `;
+        container.appendChild(expBox);
+      }
+
+      document.getElementById('examPrevBtn').disabled = idx === 0;
+      document.getElementById('examNextBtn').textContent = idx === total - 1 ? 'عرض النتيجة النهائية 🏆' : 'التالي ←';
+    }
+
+    function showExamResults() {
+      const total = examSession.questions.length;
+      let correct = 0;
+      examSession.questions.forEach((q, i) => {
+        if (examSession.userAnswers[i] === q.answer) correct++;
+      });
+      const wrong = total - correct;
+      const pct = Math.round((correct / total) * 100);
+
+      document.getElementById('examActiveCard').classList.add('hidden');
+      document.getElementById('examResultCard').classList.remove('hidden');
+
+      document.getElementById('resFinalScore').textContent = `${correct}/${total}`;
+      document.getElementById('resFinalPct').textContent = `${pct}%`;
+      document.getElementById('resFinalWrong').textContent = wrong;
+
+      const emojiEl = document.getElementById('examResultEmoji');
+      const msgEl = document.getElementById('examResultMsg');
+      if (pct >= 85) {
+        emojiEl.textContent = '🏆';
+        msgEl.textContent = 'ممتاز جداً! مستواك رائع وجاهز للاختبار.';
+      } else if (pct >= 65) {
+        emojiEl.textContent = '👏';
+        msgEl.textContent = 'أداء جيد! راجع الأخطاء البسيطة وستحقق الدرجة الكاملة.';
+      } else {
+        emojiEl.textContent = '💪';
+        msgEl.textContent = 'بداية جيدة! يمكنك مراجعة الدروس السريعة ثم إعادة المحاولة.';
+      }
+    }
+
+    document.getElementById('examTopicSelect').addEventListener('change', updateExamSetupHint);
+    document.getElementById('startStandaloneExamBtn').onclick = startStandaloneExam;
+    document.getElementById('quitExamBtn').onclick = showExamResults;
+    document.getElementById('examPrevBtn').onclick = () => {
+      if (examSession.currentIdx > 0) {
+        examSession.currentIdx--;
+        renderStandaloneExamQuestion();
+      }
+    };
+    document.getElementById('examNextBtn').onclick = () => {
+      if (examSession.currentIdx < examSession.questions.length - 1) {
+        examSession.currentIdx++;
+        renderStandaloneExamQuestion();
+      } else {
+        showExamResults();
+      }
+    };
+    document.getElementById('retakeNewExamBtn').onclick = startStandaloneExam;
+    document.getElementById('backToExamSetupBtn').onclick = () => {
+      document.getElementById('examResultCard').classList.add('hidden');
+      document.getElementById('examActiveCard').classList.add('hidden');
+      document.getElementById('examSetupCard').classList.remove('hidden');
+      updateExamSetupHint();
+    };
+
+    // =========================================================================
     // STATE MANAGEMENT & LOCAL STORAGE
     // =========================================================================
     const STORAGE_KEY = 'tu170_micro_progress_v2';
@@ -1764,25 +2180,38 @@
 
       const lessonsWs = document.getElementById('lessonsWorkspace');
       const glossaryWs = document.getElementById('glossaryWorkspace');
+      const examWs = document.getElementById('examWorkspace');
       const lessonsTabBtn = document.getElementById('navLessonsTab');
+      const examTabBtn = document.getElementById('navExamTab');
       const glossaryTabBtn = document.getElementById('navGlossaryTab');
 
+      const activeClass = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-1.5';
+      const inactiveClass = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+
+      lessonsWs.classList.add('hidden');
+      glossaryWs.classList.add('hidden');
+      examWs.classList.add('hidden');
+      lessonsTabBtn.className = inactiveClass;
+      examTabBtn.className = inactiveClass;
+      glossaryTabBtn.className = inactiveClass;
+
       if (tabName === 'glossary') {
-        lessonsWs.classList.add('hidden');
         glossaryWs.classList.remove('hidden');
-        glossaryTabBtn.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-1.5';
-        lessonsTabBtn.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+        glossaryTabBtn.className = activeClass;
         renderGlossary();
+      } else if (tabName === 'exam') {
+        examWs.classList.remove('hidden');
+        examTabBtn.className = activeClass;
+        updateExamSetupHint();
       } else {
-        glossaryWs.classList.add('hidden');
         lessonsWs.classList.remove('hidden');
-        lessonsTabBtn.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow transition flex items-center justify-center gap-1.5';
-        glossaryTabBtn.className = 'flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+        lessonsTabBtn.className = activeClass;
         renderCurrentView();
       }
     }
 
     document.getElementById('navLessonsTab').onclick = () => switchTab('lessons');
+    document.getElementById('navExamTab').onclick = () => switchTab('exam');
     document.getElementById('navGlossaryTab').onclick = () => switchTab('glossary');
 
     // Next & Prev Step Buttons
