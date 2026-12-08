@@ -29,8 +29,80 @@
       color: #f1f5f9;
     }
     html.light body {
-      background-color: #f8fafc;
+      background-color: #f1f5f9;
       color: #0f172a;
+    }
+    html.light header,
+    html.light aside,
+    html.light article,
+    html.light section,
+    html.light #microCardBox,
+    html.light #checkpointBox,
+    html.light #allDoneModal > div {
+      background-color: #ffffff !important;
+      background-image: none !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.light .bg-\[\#111827\],
+    html.light .bg-\[\#111827\]\/95,
+    html.light .bg-slate-900,
+    html.light .bg-slate-900\/90,
+    html.light .bg-slate-900\/80,
+    html.light .bg-slate-950\/60,
+    html.light .bg-slate-950\/40,
+    html.light .bg-slate-950\/80 {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light .bg-slate-800,
+    html.light .bg-slate-800\/80,
+    html.light .bg-slate-800\/70 {
+      background-color: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+    html.light .bg-slate-900\/90,
+    html.light .bg-slate-900\/40 {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.light .bg-emerald-950\/60,
+    html.light .bg-emerald-950\/35 {
+      background-color: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+    }
+    html.light .text-emerald-200 {
+      color: #065f46 !important;
+    }
+    html.light .bg-rose-950\/60,
+    html.light .bg-rose-950\/35 {
+      background-color: #fff1f2 !important;
+      border-color: #f43f5e !important;
+      color: #9f1239 !important;
+    }
+    html.light .text-rose-200 {
+      color: #9f1239 !important;
+    }
+    html.light .text-white,
+    html.light .text-slate-100,
+    html.light .text-slate-200 {
+      color: #0f172a !important;
+    }
+    html.light .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light .text-slate-400,
+    html.light .text-slate-500 {
+      color: #64748b !important;
+    }
+    html.light #navLessonsTab.bg-blue-600,
+    html.light #navGlossaryTab.bg-blue-600,
+    html.light #nextStepBtn,
+    html.light #lessonNavList button.bg-blue-600 {
+      color: #ffffff !important;
     }
     .en-term {
       font-family: 'Inter', sans-serif;
@@ -1808,11 +1880,11 @@
     document.getElementById('closeSidebarBtn').onclick = closeMobileSidebar;
     backdrop.onclick = closeMobileSidebar;
 
-    // Theme Toggle
-    document.getElementById('themeToggleBtn').onclick = () => {
+    // Theme Toggle with LocalStorage Persistence
+    const THEME_STORAGE_KEY = 'tu170_theme_preference';
+    function applyTheme(theme) {
       const htmlEl = document.documentElement;
-      const isDark = htmlEl.classList.contains('dark');
-      if (isDark) {
+      if (theme === 'light') {
         htmlEl.classList.remove('dark');
         htmlEl.classList.add('light');
         document.getElementById('themeIcon').textContent = '🌙';
@@ -1823,6 +1895,16 @@
         document.getElementById('themeIcon').textContent = '☀️';
         document.getElementById('themeLabel').textContent = 'فاتح';
       }
+    }
+
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+    applyTheme(savedTheme);
+
+    document.getElementById('themeToggleBtn').onclick = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      const nextTheme = isDark ? 'light' : 'dark';
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      applyTheme(nextTheme);
     };
 
     // Initial Boot
